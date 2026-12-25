@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 5.3 髮型風格與結構啟發式底座"
+  short_description: "提供複雜髮型張力分區、風格職責、HairMesh 與原生工具選型及法線動態耦合座標"
+  default_prompt: "使用 $blender-hair-heuristic 在規劃、建模或診斷複雜髮型前，先依風格與交付終點拆解解剖張力分區，選定幾何構面工具（原生／HairMesh）並對齊法線、透眉與過肩變形邊界。"
