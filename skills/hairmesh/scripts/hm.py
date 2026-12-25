@@ -1,5 +1,5 @@
 # pyright: strict
-"""Search HairMesh by intent and run plans in a disposable process from the project root."""
+"""Search HairMesh by intent and run isolated batch plans in Blender 5.3."""
 from __future__ import annotations
 
 import argparse
@@ -9,8 +9,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 from typing import Any, cast
@@ -18,7 +20,6 @@ from typing import Any, cast
 HERE = Path(__file__).resolve().parent
 REF = HERE.parent / "references"
 ROOT = Path.cwd().resolve()
-BLENDER = Path("C:/Program Files/Blender Foundation/Blender 5.3/blender.exe")
 Row = dict[str, Any]
 
 
@@ -26,6 +27,80 @@ def read(path: Path) -> Any:
     value = json.loads(path.read_text(encoding="utf-8-sig"))
     json.dumps(value, allow_nan=False)
     return value
+
+
+def resolve_blender(explicit: Path | None) -> Path:
+    candidates: list[Path] = []
+    if explicit:
+        candidates.append(explicit)
+    env_val = os.environ.get("BLENDER_PATH")
+    if env_val:
+        candidates.append(Path(env_val))
+    which_val = shutil.which("blender")
+    if which_val:
+        candidates.append(Path(which_val))
+    candidates.extend([
+        Path("C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"),
+        Path("/Applications/Blender.app/Contents/MacOS/Blender"),
+        Path("/usr/bin/blender"),
+        Path("/snap/bin/blender"),
+    ])
+    for cand in candidates:
+        if cand.is_file():
+            return cand.resolve()
+    raise FileNotFoundError("Blender 5.3 executable not found. Pass --blender or set BLENDER_PATH.")
+
+
+def resolve_addon_dir(explicit: Path | None) -> Path:
+    candidates: list[Path] = []
+    if explicit:
+        candidates.append(explicit)
+    env_val = os.environ.get("HAIRMESH_ADDON_DIR")
+    if env_val:
+        candidates.append(Path(env_val))
+    candidates.append(ROOT / "runtime/addons/hairmesh")
+
+    appdata = os.environ.get("APPDATA")
+    if appdata:
+        base_win = Path(appdata) / "Blender Foundation/Blender"
+        candidates.extend([
+            base_win / "5.3/extensions/user_default/hairmesh",
+            base_win / "5.3/scripts/addons/hairmesh",
+        ])
+    home = Path.home()
+    candidates.extend([
+        home / "Library/Application Support/Blender/5.3/extensions/user_default/hairmesh",
+        home / "Library/Application Support/Blender/5.3/scripts/addons/hairmesh",
+        home / ".config/blender/5.3/extensions/user_default/hairmesh",
+        home / ".config/blender/5.3/scripts/addons/hairmesh",
+    ])
+    for cand in candidates:
+        if (cand / "blender_manifest.toml").is_file() and (cand / "__init__.py").is_file():
+            return cand.resolve()
+    raise FileNotFoundError(
+        "HairMesh add-on folder (with blender_manifest.toml) not found. "
+        "Install HairMesh in Blender 5.3, pass --addon-dir, or set HAIRMESH_ADDON_DIR."
+    )
+
+
+def resolve_scratch_base(explicit: Path | None) -> Path:
+    if explicit:
+        base = explicit.resolve()
+        base.mkdir(parents=True, exist_ok=True)
+        return base
+    env_val = os.environ.get("HAIRMESH_SCRATCH_DIR")
+    if env_val:
+        base = Path(env_val).resolve()
+        base.mkdir(parents=True, exist_ok=True)
+        return base
+    legacy = ROOT / "runs/BlenderTools/HairMesh01"
+    if legacy.is_dir():
+        base = (legacy / "scratch").resolve()
+        base.mkdir(parents=True, exist_ok=True)
+        return base
+    base = (Path(tempfile.gettempdir()).resolve() / "hairmesh-batch").resolve()
+    base.mkdir(parents=True, exist_ok=True)
+    return base
 
 
 def inventory() -> Row:
@@ -92,35 +167,57 @@ def search(data: Row, query: str, full: bool) -> None:
     print("\n".join(x for _, x in sorted(hits)) or "沒有相符項目，請換用功能名或較短的關鍵字。")
 
 
-def memory() -> tuple[int, int, int]:
-    # MEMORYSTATUSEX: 2 DWORD, then 7 DWORDLONG. ullAvailPageFile counts remaining commit.
-    status = (ctypes.c_uint64 * 8)()
-    status[0] = ctypes.sizeof(status)
-    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
-        raise OSError("GlobalMemoryStatusEx")
-    gpu = subprocess.check_output(["nvidia-smi", "--query-gpu=memory.free",
-                                   "--format=csv,noheader,nounits"], timeout=8, text=True,
-                                  creationflags=subprocess.CREATE_NO_WINDOW)
-    return min(int(x) for x in gpu.split()), status[2] >> 20, status[4] >> 20
+def memory() -> tuple[int | None, int | None, int | None]:
+    ram_mb: int | None = None
+    commit_mb: int | None = None
+    vram_mb: int | None = None
+    if sys.platform == "win32":
+        status = (ctypes.c_uint64 * 8)()
+        status[0] = ctypes.sizeof(status)
+        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+            ram_mb = int(status[2] >> 20)
+            commit_mb = int(status[4] >> 20)
+    if shutil.which("nvidia-smi"):
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        try:
+            gpu = subprocess.check_output(
+                ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+                timeout=8, text=True, creationflags=flags,
+            )
+            vals = [int(x) for x in gpu.split() if x.strip().isdigit()]
+            if vals:
+                vram_mb = min(vals)
+        except (OSError, subprocess.SubprocessError):
+            vram_mb = None
+    return vram_mb, ram_mb, commit_mb
 
 
-def launch(work: Path) -> None:
+def launch(work: Path, blender_exe: Path) -> None:
     env = os.environ.copy()
     for key in ("TEMP", "TMP", "BLENDER_USER_RESOURCES", "BLENDER_USER_CONFIG", "BLENDER_USER_DATAFILES",
                 "BLENDER_USER_SCRIPTS", "BLENDER_USER_EXTENSIONS"):
         env[key] = str(work / key) if key.startswith("BLENDER") else str(work)
-    cmd = [str(BLENDER), "-b", "-t", "2", "--factory-startup", "--offline-mode", "--disable-autoexec",
+    cmd = [str(blender_exe), "-b", "-t", "2", "--factory-startup", "--offline-mode", "--disable-autoexec",
            "--python-exit-code", "9", "-P", str(HERE / "bridge.py"), "--", str(work)]
     start = time.monotonic()
+    strict_mem = os.environ.get("HAIRMESH_STRICT_MEM") == "1"
+    min_ram = 8192 if strict_mem else 1024
+    min_vram = 2048 if strict_mem else 512
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     with (work / "blender.log").open("xb") as out, (work / "monitor.log").open("x") as log:
         def check() -> None:
+            elapsed = time.monotonic() - start
             vram, ram, commit = memory()
-            print(round(time.monotonic()-start, 1), vram, ram, commit, file=log, flush=True)
-            if vram < 2048 or min(ram, commit) < 8192 or time.monotonic()-start > 300:
-                raise RuntimeError("Resource threshold or 300 s deadline reached")
+            print(round(elapsed, 1), vram, ram, commit, file=log, flush=True)
+            if elapsed > 300:
+                raise RuntimeError("300 s deadline reached")
+            if vram is not None and vram < min_vram:
+                raise RuntimeError(f"Low free VRAM: {vram} MiB < {min_vram} MiB")
+            if ram is not None and commit is not None and min(ram, commit) < min_ram:
+                raise RuntimeError(f"Low free RAM/commit: {min(ram, commit)} MiB < {min_ram} MiB")
         check()
         proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=out, stderr=subprocess.STDOUT,
-                                creationflags=subprocess.CREATE_NO_WINDOW)
+                                creationflags=flags)
         try:
             while proc.poll() is None:
                 try:
@@ -136,12 +233,16 @@ def launch(work: Path) -> None:
         raise RuntimeError((work / "blender.log").read_text(encoding="utf-8", errors="replace")[-2200:])
 
 
-def run(request: Row, src: Path | None) -> None:
-    if not (ROOT / "runtime/addons/hairmesh/blender_manifest.toml").is_file():
-        raise ValueError("Run from the workspace root containing runtime/addons/hairmesh/")
-    base = ROOT / "runs/BlenderTools/HairMesh01/scratch"
-    if base.resolve() != base:
-        raise ValueError("Unexpected redirected output path")
+def run(
+    request: Row,
+    src: Path | None,
+    blender_arg: Path | None,
+    addon_arg: Path | None,
+    out_arg: Path | None,
+) -> None:
+    blender_exe = resolve_blender(blender_arg)
+    addon_dir = resolve_addon_dir(addon_arg)
+    base = resolve_scratch_base(out_arg)
     work = base / uuid.uuid4().hex
     work.mkdir(parents=True, exist_ok=False)
     print(work, flush=True)
@@ -162,9 +263,10 @@ def run(request: Row, src: Path | None) -> None:
         with (work / "input.hairmesh").open("xb") as dest:
             dest.write(buf)
     request["import"] = bool(src)
+    request["addon_dir"] = str(addon_dir)
     with (work / "request.json").open("x", encoding="utf-8") as f:
         json.dump(request, f, ensure_ascii=False, allow_nan=False, indent=2)
-    launch(work)
+    launch(work, blender_exe)
     result: Row = read(work / "result.json")
     if request["action"] == "catalog":
         print(len(result["operators"]), "operators,", len(result["settings"]), "settings", result["source_sha256"])
@@ -181,22 +283,38 @@ def main() -> None:
     getattr(sys.stdout, "reconfigure")(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("catalog", help="Rebuild an isolated RNA snapshot for comparison")
+
+    cat_p = sub.add_parser("catalog", help="Rebuild an isolated RNA snapshot for comparison")
+    cat_p.add_argument("--blender", type=Path, default=None)
+    cat_p.add_argument("--addon-dir", type=Path, default=None)
+    cat_p.add_argument("--out-dir", type=Path, default=None)
+
     for cmd in ("find", "show"):
         sub.add_parser(cmd).add_argument("query", nargs="+")
+
     batch = sub.add_parser("run", help="Execute a JSON step list on a new or imported copy")
     batch.add_argument("plan", type=Path)
-    batch.add_argument("--source", type=Path)
+    batch.add_argument("--source", type=Path, default=None)
+    batch.add_argument("--blender", type=Path, default=None)
+    batch.add_argument("--addon-dir", type=Path, default=None)
+    batch.add_argument("--out-dir", type=Path, default=None)
+
     args = parser.parse_args()
     if args.action == "catalog":
-        run(dict(action="catalog"), None)
+        run(dict(action="catalog"), None, args.blender, args.addon_dir, args.out_dir)
         return
     data = inventory()
     if args.action == "run":
         steps: Any = read(args.plan)
         if type(steps) is not list or not all(type(s) is dict for s in cast(list[Any], steps)):
             raise ValueError("Plan must be an array of objects")
-        run(dict(action="run", source_sha256=data["source_sha256"], steps=cast(list[Row], steps)), args.source)
+        run(
+            dict(action="run", source_sha256=data["source_sha256"], steps=cast(list[Row], steps)),
+            args.source,
+            args.blender,
+            args.addon_dir,
+            args.out_dir,
+        )
     else:
         search(data, " ".join(args.query), args.action == "show")
 

@@ -1,6 +1,6 @@
 # 離線批次操作與回讀
 
-從專案根目錄執行。使用本機 Python、Pyright、nvidia-smi、Blender 5.3 與 `runtime/addons/hairmesh`。執行器在新程序以工廠設定、離線模式和停用自動執行啟動，每次使用獨立目錄。只建立原生 .hairmesh 工作檔，不儲存 .blend、不載入目前視窗或寫入全域偏好。
+使用本機 Python、Blender 5.3 與已安裝的 HairMesh 1.2.0 外掛（自動偵測 Blender 5.3 標準 `extensions/user_default/hairmesh`、環境變數 `HAIRMESH_ADDON_DIR` 或 `--addon-dir`，亦支援 `--blender` / `BLENDER_PATH` 與 `--out-dir` / `HAIRMESH_SCRATCH_DIR`）。執行器在新程序以工廠設定、離線模式和停用自動執行啟動，每次使用獨立暫存目錄。只建立原生 `.hairmesh` 工作檔，不儲存 `.blend`、不載入目前視窗或寫入全域偏好。
 
 ## 先查原件
 
@@ -39,7 +39,7 @@ python -B -I $cli run "$hm/references/inspect.json" --source "<path/to/source.ha
 
 ## 看結果
 
-第一行為 `runs/BlenderTools/HairMesh01/scratch/<本次識別碼>`。成功時核對 `result.json`、`result.hairmesh` 及程序退出碼。保留所需的候選到本輪工作目錄。原件不會被覆寫。失敗時看步號和 `blender.log`，修正原計畫後另跑。沒有成功報告的產物留作排錯。監控記錄依序為秒、顯存、可用 RAM 與提交餘裕，容量單位 MiB。
+第一行輸出為本次隔離工作目錄路徑（預設位於系統暫存目錄 `hairmesh-batch/<本次識別碼>`，或由 `--out-dir` 指定）。成功時核對 `result.json`、`result.hairmesh` 及程序退出碼。保留所需的候選到本輪工作目錄。原件不會被覆寫。失敗時看步號和 `blender.log`，修正原計畫後另跑。沒有成功報告的產物留作排錯。監控記錄依序為秒、顯存、可用 RAM 與提交餘裕，容量單位 MiB。
 
 - 每步記錄 items、anchors 的新增、刪除與變更 ID，selected 與 points 分別是選取項目及錨點。readback 是屬性讀回值。網格座標或索引摘要改變時記錄 geometry，面數、四邊面數或 UV 層名稱改變時記錄 meshes。未出現欄位不代表 UV 內容、材質或外觀相同。
 - `final.anchors` 是曲線實際引用的不重複錨點數。`cached_anchors` 包含暫存的未引用點。髮冠插線或截面轉牆後兩者可能不同，輸出時以每條曲線的錨點 ID 核對完整性。

@@ -127,19 +127,22 @@ def state(root: Any) -> Row:
                 checked=list(proj.settings.convChecked), conversion=bool(proj.conv))
 
 
-def bootstrap(project: Path) -> None:
+def bootstrap(addon_dir: Path) -> None:
     if not b.app.background or b.data.filepath or b.app.version[:2] != (5, 3) or b.app.online_access:
         raise RuntimeError("Use an isolated offline Blender 5.3 background process")
     if dir(b.ops.hairmesh):
         raise RuntimeError("Unexpected add-on in factory startup")
+    if not (addon_dir / "blender_manifest.toml").is_file() or not (addon_dir / "__init__.py").is_file():
+        raise ValueError(f"Invalid HairMesh add-on directory: {addon_dir}")
     sys.dont_write_bytecode = True
     b.context.preferences.use_preferences_save = False
     b.context.preferences.filepaths.use_auto_save_temporary_files = False
-    addons = project / "runtime/addons"
-    sys.path.insert(0, str(addons))
+    parent = addon_dir.parent.resolve()
+    pkg_name = addon_dir.name
+    sys.path.insert(0, str(parent))
     try:
-        hm = import_module("hairmesh")
-        if not hm.__file__ or Path(hm.__file__).resolve() != (addons / "hairmesh/__init__.py").resolve():
+        hm = import_module(pkg_name)
+        if not hm.__file__ or Path(hm.__file__).resolve() != (addon_dir / "__init__.py").resolve():
             raise RuntimeError("Unexpected HairMesh module")
         hm.register()
     finally:
@@ -147,12 +150,13 @@ def bootstrap(project: Path) -> None:
 
 
 def main() -> None:
-    project = Path.cwd().resolve()
     work = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
-    if not work.is_relative_to(project) or not (work / "request.json").is_file():
+    if not (work / "request.json").is_file():
         raise ValueError("Invalid job directory")
-    bootstrap(project)
     request: Row = json.loads((work / "request.json").read_text(encoding="utf-8"))
+    addon_raw = request.get("addon_dir")
+    addon_dir = Path(addon_raw).resolve() if isinstance(addon_raw, str) and addon_raw else (Path.cwd().resolve() / "runtime/addons/hairmesh").resolve()
+    bootstrap(addon_dir)
     data = catalog()
     if request["action"] == "catalog":
         result = data
