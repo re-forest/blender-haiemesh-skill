@@ -1,0 +1,17 @@
+[
+  {"op":"add_group","args":{"name":"Sweep","parent":-2},"as":"g"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0,0.38,0],[0.016,0.26,0.007],[-0.014,0.17,0.022],[0.008,0.066,0.012],[0.02,0,-0.01]]},"as":"c"},
+  {"op":"select","args":{"curve":"@c"}},
+  {"set":"mod_preset","value":"Triangle"},
+  {"op":"apply_modifier","args":{},"as":"tube"},
+  {"op":"tube_auto_radius"},
+  {"set":"tube_r1","value":0.023},
+  {"set":"tube_rot2","value":28},
+  {"op":"convert_tube","as":{"surface":["a","b","cwall"]}},
+  {"op":"select_wall","args":{"wall":"@a"}},
+  {"op":"select_lock_curves"},
+  {"op":"select_wall","args":{"wall":"@b"}},
+  {"set":"wall_segs","value":2},
+  {"set":"wall_bulge","value":0.25},
+  {"op":"segments_to_curves"}
+]

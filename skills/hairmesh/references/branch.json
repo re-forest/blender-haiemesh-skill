@@ -1,0 +1,9 @@
+[
+  {"op":"add_group","args":{"name":"Fork","parent":-2},"as":"g"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0,0.25,0],[0.006,0.20,0.010],[0,0.15,0.016],[-0.015,0.10,0.010],[-0.020,0.05,0],[-0.012,0,-0.004]]},"as":"main"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0.002,0.15,0.016],[0.025,0.11,0.018],[0.038,0.07,0.012],[0.041,0.03,0.005]]},"as":"side"},
+  {"op":"weld","args":{"a":"@side.0","b":"@main.2","mode":"WELD"}},
+  {"op":"split_at_anchor","args":{"anchor":"@main.2"}},
+  {"op":"select","args":{"anchor":"@side.-1"}},
+  {"op":"move_anchors","args":{"delta":[0.008,0,0.003]}}
+]

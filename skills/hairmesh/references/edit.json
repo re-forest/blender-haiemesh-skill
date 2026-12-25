@@ -1,0 +1,21 @@
+[
+  {"op":"add_group","args":{"name":"Sweep","parent":-2},"as":"g"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0,0.38,0],[0.016,0.26,0.007],[-0.014,0.17,0.022],[0.008,0.066,0.012],[0.02,0,-0.01]]},"as":"c"},
+  {"op":"select","args":{"curve":"@c"}},
+  {"op":"select_curve_anchors","args":{"curve":"@c"}},
+  {"op":"scale_anchors","args":{"scale":[1.2,1,1]}},
+  {"op":"rotate_anchors","args":{"axis":"Y","value":18}},
+  {"op":"deselect_all"},
+  {"op":"select","args":{"anchor":"@c.2"}},
+  {"op":"smooth_drag","args":{"value":0.35}},
+  {"op":"grab_anchors","args":{"delta":[0.001,0.005,0]}},
+  {"op":"insert_anchor","args":{"curve":"@c","sample":3,"t":0.5}},
+  {"op":"select","args":{"curve":"@c"}},
+  {"op":"reverse_curves"},
+  {"op":"rename_item","args":{"item":"@c","name":"Inside"}},
+  {"op":"duplicate","args":{},"as":"copy"},
+  {"op":"move_anchors","args":{"delta":[0.04,0,0]}},
+  {"op":"select","args":{"curve":"@c"}},
+  {"op":"select","args":{"curve":"@copy","extend":true}},
+  {"op":"average_curve"}
+]

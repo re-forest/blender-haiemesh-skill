@@ -1,0 +1,16 @@
+[
+  {"op":"add_group","args":{"name":"Ribbon","parent":-2},"as":"g"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[-0.045,0.30,0],[-0.050,0.20,0.010],[-0.046,0.10,0.012],[-0.022,0.00,0.006]]},"as":"left"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0.045,0.30,0],[0.050,0.20,0.010],[0.046,0.10,0.012],[0.022,0.00,0.006]]},"as":"right"},
+  {"op":"select","args":{"curve":"@left"}},
+  {"op":"select","args":{"curve":"@right","extend":true}},
+  {"op":"create_walls","args":{"closed":false,"exact":true}},
+  {"op":"select_wall_curves","args":{"which":"BOTH"}},
+  {"op":"disc_create","args":{}},
+  {"op":"guide_excl","args":{"group":"@g"}},
+  {"set":"guide_excl_mode","value":"ONLY"},
+  {"set":"guide_radius","value":0.065},
+  {"set":"guide_density","value":1.8},
+  {"op":"disc_select_ring","args":{"which":"OUT"}},
+  {"op":"disc_of_ring","args":{}}
+]

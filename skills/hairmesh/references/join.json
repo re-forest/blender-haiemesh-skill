@@ -1,0 +1,17 @@
+[
+  {"op":"add_group","args":{"name":"Lift","parent":-2},"as":"g"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[-0.042,0.3,0],[-0.05,0.2,0.025],[-0.04,0.1,0.015],[-0.018,0,0.004]]},"as":"a"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0.042,0.3,0],[0.05,0.2,0.025],[0.04,0.1,0.015],[0.018,0,0.004]]},"as":"b"},
+  {"op":"select","args":{"curve":"@a"}},
+  {"op":"select","args":{"curve":"@b","extend":true}},
+  {"op":"curve_between","args":{"a":"@a.1","b":"@b.2"},"as":"bridge"},
+  {"op":"select","args":{"anchor":"@a.0"}},
+  {"op":"select","args":{"anchor":"@a.1","extend":true}},
+  {"op":"select","args":{"anchor":"@b.2","extend":true}},
+  {"op":"select","args":{"anchor":"@b.-1","extend":true}},
+  {"op":"curve_through","args":{},"as":"free"},
+  {"op":"select","args":{"curve":"@free"}},
+  {"op":"select","args":{"curve":"@a","extend":true}},
+  {"op":"select","args":{"curve":"@b","extend":true}},
+  {"op":"merge_coincident"}
+]

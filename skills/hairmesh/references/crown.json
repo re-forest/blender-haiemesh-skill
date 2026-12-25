@@ -1,0 +1,9 @@
+[
+  {"set":"crown_sym","value":false},
+  {"op":"crown_create","args":{},"as":"crown"},
+  {"set":"crown_rings","value":8},
+  {"set":"crown_whorl","value":"SEAM"},
+  {"op":"crown_add_curve","args":{}},
+  {"op":"select","args":{"item":"@crown"}},
+  {"op":"crown_select","args":{"what":"CURVES"}}
+]

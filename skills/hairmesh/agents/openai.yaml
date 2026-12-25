@@ -1,0 +1,3 @@
+interface:
+  display_name: "HairMesh 髮束工具"
+  short_description: "依髮型需求查找 Blender 髮束工具，在獨立副本試作、檢查並另存"

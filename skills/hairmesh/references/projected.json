@@ -1,0 +1,22 @@
+[
+  {"op":"add_group","args":{"name":"Lift","parent":-2},"as":"g"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[-0.042,0.3,0],[-0.05,0.2,0.025],[-0.04,0.1,0.015],[-0.018,0,0.004]]},"as":"a"},
+  {"op":"draw_curve","args":{"group":"@g","points_json":[[0.042,0.3,0],[0.05,0.2,0.025],[0.04,0.1,0.015],[0.018,0,0.004]]},"as":"b"},
+  {"op":"select","args":{"curve":"@a"}},
+  {"op":"select","args":{"curve":"@b","extend":true}},
+  {"op":"wall_key","args":{},"as":"w"},
+  {"op":"select_wall_curves","args":{"which":"BOTH"}},
+  {"op":"anchor_line","args":{"view_matrix":[5,0,0,0,0,0,5,-0.75,0,2,0,0,0,0,0,1],"region_size":[800,800],"stroke":[200,600,600,600]}},
+  {"op":"select","args":{"curve":"@a"}},
+  {"op":"select","args":{"curve":"@b","extend":true}},
+  {"op":"guide_stroke","args":{"view_matrix":[5,0,0,0,0,0,5,-0.75,0,2,0,0,0,0,0,1],"region_size":[800,800],"stroke":[200,360,600,390]},"as":{"guide":["line"]}},
+  {"op":"select","args":{"item":"@line"}},
+  {"set":"guide_blend","value":0.4},
+  {"set":"guide_local","value":true},
+  {"set":"guide_priority","value":0.35},
+  {"op":"guide_select_crossed"},
+  {"op":"toggle_guide_power","args":{"item":"@line"}},
+  {"op":"toggle_guide_power","args":{"item":"@line"}},
+  {"op":"select_wall","args":{"wall":"@w"}},
+  {"op":"extrude_wall","args":{"delta":[0,0,0.006]}}
+]

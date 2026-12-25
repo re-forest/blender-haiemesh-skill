@@ -1,0 +1,5673 @@
+{
+  "blender": "5.3.0",
+  "hairmesh": "1.2.0",
+  "source_sha256": "6e57eff22f5a686694752e8e282f88290ed35a2ea50016de2f6843e684c05360",
+  "operators": {
+    "add_caps": {
+      "label": "Add Cap",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "add_evens": {
+      "label": "Add Even Loops",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "add_extra": {
+      "label": "Add Extra",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_extra.py",
+      "args": {
+        "kind": {
+          "type": "ENUM",
+          "label": "Kind",
+          "help": "",
+          "choices": [
+            "MASK",
+            "THICK",
+            "TWIST",
+            "NOISE",
+            "CURL"
+          ],
+          "default": "MASK"
+        }
+      }
+    },
+    "add_group": {
+      "label": "New HairMesh Group",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "name": {
+          "type": "STRING",
+          "label": "Name",
+          "help": "The group name (\"Group N\" when empty)",
+          "default": ""
+        },
+        "parent": {
+          "type": "INT",
+          "label": "Parent",
+          "help": "The group to create it in (-1: the group of the selection; -2: the root level)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "guides": {
+          "type": "STRING",
+          "label": "Curves Mode",
+          "help": "The new group's Curves & anchors mode: 'auto' | 'show' | 'hide'; empty = the add-on preference (Auto, as the original)",
+          "default": ""
+        }
+      }
+    },
+    "add_shells": {
+      "label": "Add Proxy Shell",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "add_skin": {
+      "label": "Add Fill Holes",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "add_tips": {
+      "label": "Add Density",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "anchor_line": {
+      "label": "Insert HairMesh Anchors Along a Line",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_anchorline.py",
+      "args": {
+        "stroke": {
+          "type": "FLOAT",
+          "label": "Stroke",
+          "help": "Non-modal form: the line in region pixels (x0, y0, x1, y1)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 4,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "view_matrix": {
+          "type": "FLOAT",
+          "label": "View",
+          "help": "Non-modal form: the view's perspective matrix (world to clip, row by row) the line was drawn in",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 16,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "region_size": {
+          "type": "INT",
+          "label": "Region",
+          "help": "Non-modal form: the width and height of the region the line was drawn in",
+          "min": -2147483648,
+          "max": 2147483647,
+          "size": 2,
+          "default": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "apply_modifier": {
+      "label": "Apply",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {}
+    },
+    "apply_symmetry": {
+      "label": "Apply Symmetry",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "attach_end": {
+      "label": "Attach the End to the Curve",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "average_curve": {
+      "label": "Create HairMesh Average Curve",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "brush": {
+      "label": "Brush",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "brush.py",
+      "args": {
+        "kind": {
+          "type": "ENUM",
+          "label": "Brush",
+          "help": "",
+          "choices": [
+            "WEIGHT",
+            "TIP",
+            "ANCHOR",
+            "RIB",
+            "LOCK",
+            "EVEN",
+            "SHELL"
+          ],
+          "default": "WEIGHT"
+        },
+        "weight": {
+          "type": "ENUM",
+          "label": "Paints",
+          "help": "",
+          "choices": [
+            "MASK",
+            "THICK",
+            "TWIST"
+          ],
+          "default": "MASK"
+        },
+        "rib": {
+          "type": "ENUM",
+          "label": "Section",
+          "help": "",
+          "choices": [
+            "EXT",
+            "OFF",
+            "GLUE"
+          ],
+          "default": "EXT"
+        }
+      }
+    },
+    "cancel_conversion": {
+      "label": "Cancel HairMesh Conversion",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "convert_op.py",
+      "args": {}
+    },
+    "clear_even_mask": {
+      "label": "Clear Mask",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "clear_group_color": {
+      "label": "Clear HairMesh Group Color",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "The group id (-1: the selected group)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "clear_shell_mask": {
+      "label": "Clear Mask",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "clear_tip_mask": {
+      "label": "Clear Mask",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "commit_setting": {
+      "label": "HairMesh Conversion Setting",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "manual",
+      "source": "deferred.py",
+      "args": {}
+    },
+    "confirm_conversion": {
+      "label": "Confirm HairMesh Conversion",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "convert_op.py",
+      "args": {}
+    },
+    "conversion_view": {
+      "label": "HairMesh Live / Baked",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "convert_op.py",
+      "args": {
+        "mode": {
+          "type": "ENUM",
+          "label": "View",
+          "help": "",
+          "choices": [
+            "LIVE",
+            "BAKED"
+          ],
+          "default": "BAKED"
+        }
+      }
+    },
+    "convert": {
+      "label": "Convert HairMesh Groups",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "convert_op.py",
+      "args": {}
+    },
+    "convert_shell": {
+      "label": "Convert to Shell",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "convert_skin": {
+      "label": "Convert to Walls",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "convert_tube": {
+      "label": "Convert to Curves & Walls",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {}
+    },
+    "copy_modifier": {
+      "label": "Copy Modifier",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {}
+    },
+    "create_walls": {
+      "label": "Create HairMesh Walls",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {
+        "closed": {
+          "type": "BOOLEAN",
+          "label": "Closed",
+          "help": "Also a wall from the last curve back to the first: a volume lock (3+ curves)",
+          "default": false
+        },
+        "exact": {
+          "type": "BOOLEAN",
+          "label": "Exactly These Curves",
+          "help": "Between the selected curves themselves, even when two trunks would resolve to their facing branches",
+          "default": false
+        }
+      }
+    },
+    "crown_add_curve": {
+      "label": "+ Crown Curve",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {}
+    },
+    "crown_create": {
+      "label": "Create Crown",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {}
+    },
+    "crown_detach": {
+      "label": "Detach from the Connector",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "The anchor (default: the last selected one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "crown_select": {
+      "label": "Select a Part of the Crown",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {
+        "what": {
+          "type": "ENUM",
+          "label": "Part",
+          "help": "",
+          "choices": [
+            "PART",
+            "LOW",
+            "CURVES"
+          ],
+          "default": "PART"
+        }
+      }
+    },
+    "crown_sym_ask": {
+      "label": "Crown Symmetry",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "ops_crown.py",
+      "args": {
+        "again": {
+          "type": "BOOLEAN",
+          "label": "Mirror Again",
+          "help": "Copy one half onto the other again (e.g. after adding crown curves on one side)",
+          "default": false
+        }
+      }
+    },
+    "crown_symmetric": {
+      "label": "Make the Crown Symmetric",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {
+        "master": {
+          "type": "INT",
+          "label": "Master Side",
+          "help": "1: the character's left (+X) onto its right; -1: the right (-X) onto the left",
+          "min": -1,
+          "max": 1,
+          "default": 1
+        }
+      }
+    },
+    "crown_tool": {
+      "label": "HairMesh Crown",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_crown.py",
+      "args": {
+        "point": {
+          "type": "FLOAT",
+          "label": "Point",
+          "help": "Non-modal form: the clicked point on the head, in the model's space (the original's axes: Y up)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "normal": {
+          "type": "FLOAT",
+          "label": "Normal",
+          "help": "Non-modal form: the head's face normal there (model space)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "curve_between": {
+      "label": "HairMesh Curve Between Anchors",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {
+        "a": {
+          "type": "INT",
+          "label": "Anchor A",
+          "help": "Default: the first selected anchor",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "b": {
+          "type": "INT",
+          "label": "Anchor B",
+          "help": "Default: the second selected anchor",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "curve_through": {
+      "label": "HairMesh Curve Through Anchors",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {}
+    },
+    "cut_curves": {
+      "label": "Cut HairMesh Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_scissors.py",
+      "args": {
+        "mode": {
+          "type": "ENUM",
+          "label": "How",
+          "help": "",
+          "choices": [
+            "SPLIT",
+            "UP",
+            "DOWN"
+          ],
+          "default": "SPLIT"
+        },
+        "stroke": {
+          "type": "FLOAT",
+          "label": "Stroke",
+          "help": "Non-modal form: the line in region pixels (x0, y0, x1, y1), over the selected curves",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 4,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "view_matrix": {
+          "type": "FLOAT",
+          "label": "View",
+          "help": "Non-modal form: the view's perspective matrix (world to clip, row by row) the stroke was drawn in",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 16,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "region_size": {
+          "type": "INT",
+          "label": "Region",
+          "help": "Non-modal form: the width and height of the region the stroke was drawn in",
+          "min": -2147483648,
+          "max": 2147483647,
+          "size": 2,
+          "default": [
+            1,
+            1
+          ]
+        },
+        "hits_json": {
+          "type": "STRING",
+          "label": "Hits",
+          "help": "Non-modal form: the crossings as [[curve id, segment, u], ...]",
+          "default": ""
+        }
+      }
+    },
+    "cut_dismiss": {
+      "label": "Cancel the Cut",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_scissors.py",
+      "args": {}
+    },
+    "cycle_guides_mode": {
+      "label": "HairMesh Group Curves Mode",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "delete_ask": {
+      "label": "Delete HairMesh Selection (Ask)",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "delete_extra": {
+      "label": "Delete Extra",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_extra.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Extra",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "delete_group": {
+      "label": "Delete HairMesh Group",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "delete_now": {
+      "label": "Delete HairMesh Selection (Direct)",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "delete_profile_preset": {
+      "label": "Delete Preset",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_profile.py",
+      "args": {}
+    },
+    "delete_selected": {
+      "label": "Delete HairMesh Selection",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {
+        "keep_shape": {
+          "type": "BOOLEAN",
+          "label": "Keep Shape",
+          "help": "The curves keep their shape: the neighbors' handles are frozen to the arc the anchor was on (the pie's \"delete, keep shape\")",
+          "default": false
+        }
+      }
+    },
+    "deselect_all": {
+      "label": "HairMesh Deselect All",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "detach_group": {
+      "label": "Detach from Neighboring Groups",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "disc_create": {
+      "label": "Create NURBS Disc",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "disc_of_ring": {
+      "label": "Select the Disc",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "disc_reset": {
+      "label": "Reset Deformations",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "disc_select_ring": {
+      "label": "Select Disc Ring",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "which": {
+          "type": "ENUM",
+          "label": "Ring",
+          "help": "",
+          "choices": [
+            "OUT",
+            "IN"
+          ],
+          "default": "OUT"
+        },
+        "disc": {
+          "type": "INT",
+          "label": "Disc",
+          "help": "The disc (default: the selected one, or the disc of the selected ring)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "draw_curve": {
+      "label": "Draw HairMesh Curve",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_draw.py",
+      "args": {
+        "points_json": {
+          "type": "STRING",
+          "label": "Points",
+          "help": "Non-modal form: a JSON list of [x, y, z] points in the model space (tests, scripts)",
+          "default": ""
+        },
+        "stroke_json": {
+          "type": "STRING",
+          "label": "Stroke",
+          "help": "Non-modal form of a Freehand stroke: a JSON {\"pts\": [[x, y, z]...], \"normals\": [[x, y, z] or null...]} on the surface, in the model space (tests, scripts)",
+          "default": ""
+        },
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "Non-modal form: the group id the curve goes into (-1: the active collection)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "ends_json": {
+          "type": "STRING",
+          "label": "Ends",
+          "help": "Non-modal form: what the first and the last anchor of the curve fall on, a JSON {\"first\": [\"weld\", anchor id] or [\"attach\", curve id] or null, \"last\": the same} (tests, scripts)",
+          "default": ""
+        },
+        "lock_json": {
+          "type": "STRING",
+          "label": "Lock",
+          "help": "Non-modal form of the Lock mode: a JSON {\"anchors\": [ids selected before], \"width\": px, \"pixel\": model units per pixel, \"view\": [x, y, z] the view direction} (tests, scripts)",
+          "default": ""
+        }
+      }
+    },
+    "draw_hover": {
+      "label": "HairMesh Draw: Under the Cursor",
+      "methods": [
+        "invoke"
+      ],
+      "mode": "interactive",
+      "source": "ops_draw.py",
+      "args": {}
+    },
+    "drop_own_selection": {
+      "label": "HairMesh Objects Out of the Selection",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {}
+    },
+    "duplicate": {
+      "label": "Duplicate HairMesh Selection",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {}
+    },
+    "edge_click": {
+      "label": "HairMesh Pick Edge",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_edges.py",
+      "args": {}
+    },
+    "edge_hover": {
+      "label": "HairMesh Edge Under the Cursor",
+      "methods": [
+        "invoke"
+      ],
+      "mode": "interactive",
+      "source": "ops_edges.py",
+      "args": {}
+    },
+    "edges_deselect": {
+      "label": "HairMesh Deselect Edges",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_edges.py",
+      "args": {}
+    },
+    "edges_to_curve": {
+      "label": "HairMesh Path to Curve",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_edges.py",
+      "args": {}
+    },
+    "enable_updates": {
+      "label": "Enable Updates",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "updates.py",
+      "args": {
+        "url": {
+          "type": "STRING",
+          "label": "URL",
+          "help": "Set the URL of the repository index (empty: the HairMesh repository)",
+          "default": ""
+        }
+      }
+    },
+    "expand_all": {
+      "label": "Expand / Collapse All",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {}
+    },
+    "export_project": {
+      "label": "Save HairMesh Project As",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "project_ops.py",
+      "args": {
+        "filepath": {
+          "type": "STRING",
+          "label": "File Path",
+          "help": "Filepath used for exporting the file",
+          "default": ""
+        },
+        "check_existing": {
+          "type": "BOOLEAN",
+          "label": "Check Existing",
+          "help": "Check and warn on overwriting existing files",
+          "default": true
+        },
+        "filter_glob": {
+          "type": "STRING",
+          "label": "filter_glob",
+          "help": "",
+          "default": "*.hairmesh"
+        }
+      }
+    },
+    "extra_mask_op": {
+      "label": "Weights",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_extra.py",
+      "args": {
+        "op": {
+          "type": "ENUM",
+          "label": "op",
+          "help": "",
+          "choices": [
+            "CLEAR",
+            "FILL",
+            "INVERT"
+          ],
+          "default": "CLEAR"
+        }
+      }
+    },
+    "extrude_anchor": {
+      "label": "HairMesh Extrude Curve",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_transform.py",
+      "args": {
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "",
+          "choices": [
+            "NONE",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "NONE"
+        },
+        "local": {
+          "type": "BOOLEAN",
+          "label": "Local",
+          "help": "The local axes (the frame of the last anchor's curve and its groups), as the gizmo's Local",
+          "default": false
+        },
+        "plane": {
+          "type": "BOOLEAN",
+          "label": "Plane",
+          "help": "Shift+axis: the two other axes (move on their plane, scale both)",
+          "default": false
+        },
+        "value": {
+          "type": "FLOAT",
+          "label": "Value",
+          "help": "Move: the distance in the project's units; Rotate: degrees; Scale: the factor",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        },
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "Move without an axis: the offset in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis_vector": {
+          "type": "FLOAT",
+          "label": "Axis Vector",
+          "help": "Rotate without an axis: the unit axis in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Scale",
+          "help": "Scale without an axis: the factors along the model's x, y, z",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "cancel_": {
+          "type": "BOOLEAN",
+          "label": "Cancel",
+          "help": "Non-modal: apply, then cancel (the modal's Esc: everything back, no step)",
+          "default": false
+        },
+        "attach_to": {
+          "type": "INT",
+          "label": "Attach To",
+          "help": "The curve the release attached the end to (Adjust Last Operation attaches it again)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "extrude_wall": {
+      "label": "HairMesh Extrude Wall",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_transform.py",
+      "args": {
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "",
+          "choices": [
+            "NONE",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "NONE"
+        },
+        "local": {
+          "type": "BOOLEAN",
+          "label": "Local",
+          "help": "The local axes (the frame of the last anchor's curve and its groups), as the gizmo's Local",
+          "default": false
+        },
+        "plane": {
+          "type": "BOOLEAN",
+          "label": "Plane",
+          "help": "Shift+axis: the two other axes (move on their plane, scale both)",
+          "default": false
+        },
+        "value": {
+          "type": "FLOAT",
+          "label": "Value",
+          "help": "Move: the distance in the project's units; Rotate: degrees; Scale: the factor",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        },
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "Move without an axis: the offset in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis_vector": {
+          "type": "FLOAT",
+          "label": "Axis Vector",
+          "help": "Rotate without an axis: the unit axis in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Scale",
+          "help": "Scale without an axis: the factors along the model's x, y, z",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "cancel_": {
+          "type": "BOOLEAN",
+          "label": "Cancel",
+          "help": "Non-modal: apply, then cancel (the modal's Esc: everything back, no step)",
+          "default": false
+        },
+        "attach_to": {
+          "type": "INT",
+          "label": "Attach To",
+          "help": "The curve the release attached the end to (Adjust Last Operation attaches it again)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "fill_detect": {
+      "label": "Detect Fill Outline Here",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_fill.py",
+      "args": {
+        "point": {
+          "type": "FLOAT",
+          "label": "Point",
+          "help": "Non-modal form: the place in region pixels (x, y up)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 2,
+          "default": [
+            0.0,
+            0.0
+          ]
+        },
+        "view_matrix": {
+          "type": "FLOAT",
+          "label": "View",
+          "help": "Non-modal form: the view's perspective matrix (world to clip, row by row)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 16,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "region_size": {
+          "type": "INT",
+          "label": "Region",
+          "help": "Non-modal form: the width and height of the region",
+          "min": -2147483648,
+          "max": 2147483647,
+          "size": 2,
+          "default": [
+            0,
+            0
+          ]
+        },
+        "confirm": {
+          "type": "BOOLEAN",
+          "label": "Fill",
+          "help": "Non-modal form: fill the outline at once instead of highlighting it",
+          "default": false
+        }
+      }
+    },
+    "fill_hole": {
+      "label": "Fill HairMesh Hole",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "fill_outline": {
+      "label": "Fill the Highlighted Outline",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_fill.py",
+      "args": {}
+    },
+    "fill_outline_cancel": {
+      "label": "Cancel",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_fill.py",
+      "args": {}
+    },
+    "frame_selection": {
+      "label": "HairMesh Frame Selection",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "gizmo_drag": {
+      "label": "HairMesh Gizmo",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {
+        "mode": {
+          "type": "ENUM",
+          "label": "Mode",
+          "help": "",
+          "choices": [
+            "TRANSLATE",
+            "ROTATE",
+            "SCALE"
+          ],
+          "default": "TRANSLATE"
+        },
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "The handle: an axis of the gizmo (by the Blender axis it shows as), the view, or (non-modal) a vector of the model",
+          "choices": [
+            "X",
+            "Y",
+            "Z",
+            "VIEW",
+            "VECTOR"
+          ],
+          "default": "X"
+        },
+        "space": {
+          "type": "ENUM",
+          "label": "Axes",
+          "help": "",
+          "choices": [
+            "WORLD",
+            "LOCAL"
+          ],
+          "default": "WORLD"
+        },
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "Move: the proxy moved by this (model space)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "angle": {
+          "type": "FLOAT",
+          "label": "Angle",
+          "help": "Rotate: radians about the axis",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        },
+        "axis_vector": {
+          "type": "FLOAT",
+          "label": "Axis Vector",
+          "help": "Rotate about this unit vector (model space; axis VECTOR)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Scale",
+          "help": "Scale: the proxy scale along the gizmo axes (model x, y, z)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "lock_model": {
+          "type": "BOOLEAN",
+          "label": "Lock (Model Axes)",
+          "help": "Non-modal: the locked axes x, y, z of the model",
+          "size": 3,
+          "default": [
+            false,
+            false,
+            false
+          ]
+        },
+        "ctrl": {
+          "type": "BOOLEAN",
+          "label": "Ctrl",
+          "help": "Scale: uniform (the axis that changed most)",
+          "default": false
+        },
+        "shift": {
+          "type": "BOOLEAN",
+          "label": "Shift",
+          "help": "Scale: 0.1 steps · Move one anchor: slide along the nearest curve",
+          "default": false
+        },
+        "use_pivot": {
+          "type": "BOOLEAN",
+          "label": "Pivot",
+          "help": "Non-modal: turn / scale about `pivot` instead of the median point of the selected anchors",
+          "default": false
+        },
+        "pivot": {
+          "type": "FLOAT",
+          "label": "Pivot",
+          "help": "Model space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attach_to": {
+          "type": "INT",
+          "label": "Attach To",
+          "help": "The curve the release attached the end to (Adjust Last Operation attaches it again)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "gizmo_lock": {
+      "label": "HairMesh Gizmo: Lock Axis",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "",
+          "choices": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "X"
+        }
+      }
+    },
+    "gizmo_move": {
+      "label": "HairMesh Move Gizmo",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {}
+    },
+    "gizmo_rotate": {
+      "label": "HairMesh Rotate Gizmo",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {}
+    },
+    "gizmo_scale": {
+      "label": "HairMesh Scale Gizmo",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {}
+    },
+    "gizmo_space": {
+      "label": "HairMesh Gizmo: World / Local Axes",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_gizmo.py",
+      "args": {}
+    },
+    "grab_anchors": {
+      "label": "HairMesh Move Selection",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_transform.py",
+      "args": {
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "",
+          "choices": [
+            "NONE",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "NONE"
+        },
+        "local": {
+          "type": "BOOLEAN",
+          "label": "Local",
+          "help": "The local axes (the frame of the last anchor's curve and its groups), as the gizmo's Local",
+          "default": false
+        },
+        "plane": {
+          "type": "BOOLEAN",
+          "label": "Plane",
+          "help": "Shift+axis: the two other axes (move on their plane, scale both)",
+          "default": false
+        },
+        "value": {
+          "type": "FLOAT",
+          "label": "Value",
+          "help": "Move: the distance in the project's units; Rotate: degrees; Scale: the factor",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        },
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "Move without an axis: the offset in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis_vector": {
+          "type": "FLOAT",
+          "label": "Axis Vector",
+          "help": "Rotate without an axis: the unit axis in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Scale",
+          "help": "Scale without an axis: the factors along the model's x, y, z",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "cancel_": {
+          "type": "BOOLEAN",
+          "label": "Cancel",
+          "help": "Non-modal: apply, then cancel (the modal's Esc: everything back, no step)",
+          "default": false
+        },
+        "attach_to": {
+          "type": "INT",
+          "label": "Attach To",
+          "help": "The curve the release attached the end to (Adjust Last Operation attaches it again)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "guide_delete": {
+      "label": "Delete Guide",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Guide",
+          "help": "The guide (default: the one the panel shows)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "guide_excl": {
+      "label": "Guide Group List",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "remove": {
+          "type": "BOOLEAN",
+          "label": "Remove",
+          "help": "",
+          "default": false
+        }
+      }
+    },
+    "guide_pencil": {
+      "label": "HairMesh Guide Pencil",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "guide_pencil_cancel": {
+      "label": "Cancel the Pencil Loop",
+      "methods": [
+        "invoke"
+      ],
+      "mode": "interactive",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "guide_pencil_finish": {
+      "label": "Close the Pencil Loop",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "guide_select_crossed": {
+      "label": "Select Crossed Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "guide_stroke": {
+      "label": "Guide Line from a Stroke",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "stroke": {
+          "type": "FLOAT",
+          "label": "Stroke",
+          "help": "The line in region pixels (x0, y0, x1, y1)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 4,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "view_matrix": {
+          "type": "FLOAT",
+          "label": "View",
+          "help": "The view's perspective matrix (world to clip, row by row) the stroke was drawn in",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 16,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "region_size": {
+          "type": "INT",
+          "label": "Region",
+          "help": "The width and height of the region the stroke was drawn in",
+          "min": -2147483648,
+          "max": 2147483647,
+          "size": 2,
+          "default": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "guide_tool": {
+      "label": "HairMesh Guides",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_guides.py",
+      "args": {}
+    },
+    "hide_selected": {
+      "label": "HairMesh Hide Selected",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {}
+    },
+    "hide_unselected": {
+      "label": "HairMesh Hide Unselected",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {}
+    },
+    "how_to": {
+      "label": "How To",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {}
+    },
+    "import_project": {
+      "label": "Import HairMesh Project",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "import_project.py",
+      "args": {
+        "filepath": {
+          "type": "STRING",
+          "label": "File Path",
+          "help": "Filepath used for importing the file",
+          "default": ""
+        },
+        "filter_glob": {
+          "type": "STRING",
+          "label": "filter_glob",
+          "help": "",
+          "default": "*.hairmesh"
+        },
+        "scale_mode": {
+          "type": "ENUM",
+          "label": "Scale",
+          "help": "",
+          "choices": [
+            "AUTO",
+            "MANUAL"
+          ],
+          "default": "AUTO"
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Manual Scale",
+          "help": "Blender units per project unit",
+          "min": 9.999999717180685e-10,
+          "max": 3.4028234663852886e+38,
+          "default": 1.0
+        },
+        "curve_mode": {
+          "type": "ENUM",
+          "label": "Curves",
+          "help": "",
+          "choices": [
+            "BEZIER",
+            "POLY"
+          ],
+          "default": "BEZIER"
+        },
+        "import_head": {
+          "type": "BOOLEAN",
+          "label": "Import Head",
+          "help": "The reference head embedded in the project, as a mesh",
+          "default": true
+        },
+        "curve_objects": {
+          "type": "BOOLEAN",
+          "label": "Curve Objects",
+          "help": "Also make a Blender Curve object per hair curve (the HairMesh tool draws the curves itself; these are for use outside it)",
+          "default": false
+        }
+      }
+    },
+    "insert_anchor": {
+      "label": "Insert HairMesh Anchor",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "Non-modal form: the curve id",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "sample": {
+          "type": "INT",
+          "label": "Sample",
+          "help": "Non-modal form: the index of the sample the point lies after",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "t": {
+          "type": "FLOAT",
+          "label": "t",
+          "help": "Non-modal form: the fraction between that sample and the next",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.5
+        }
+      }
+    },
+    "isolate": {
+      "label": "Isolate Selected",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_isolate.py",
+      "args": {}
+    },
+    "isolate_group": {
+      "label": "Isolate Group",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_isolate.py",
+      "args": {}
+    },
+    "isolate_head": {
+      "label": "Isolate Selected with Head",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_isolate.py",
+      "args": {}
+    },
+    "isolate_sync": {
+      "label": "HairMesh Isolate Sync",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_isolate.py",
+      "args": {}
+    },
+    "keymap_restore": {
+      "label": "Restore Default Shortcuts",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "prefs.py",
+      "args": {}
+    },
+    "live_rebuild": {
+      "label": "Rebuild HairMesh Preview",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "live.py",
+      "args": {}
+    },
+    "mask_only": {
+      "label": "Affects Only",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_extra.py",
+      "args": {
+        "extra": {
+          "type": "INT",
+          "label": "extra",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": 0
+        },
+        "remove": {
+          "type": "BOOLEAN",
+          "label": "remove",
+          "help": "",
+          "default": false
+        }
+      }
+    },
+    "match_project_step": {
+      "label": "Match Project Loop Step",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "merge_coincident": {
+      "label": "Merge HairMesh Anchors at Identical Places",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {}
+    },
+    "merge_dist_auto": {
+      "label": "Merge Distance Auto",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "merge_dist_pick": {
+      "label": "Merge Distance Pick",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_mergepick.py",
+      "args": {
+        "distance": {
+          "type": "FLOAT",
+          "label": "Distance",
+          "help": "Set this merge distance without the circle (0: the circle in the viewport)",
+          "min": 0.0,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        }
+      }
+    },
+    "migrate_project": {
+      "label": "Migrate Hair from .hairmesh",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "migrate_op.py",
+      "args": {
+        "filepath": {
+          "type": "STRING",
+          "label": "File Path",
+          "help": "Filepath used for importing the file",
+          "default": ""
+        },
+        "filter_glob": {
+          "type": "STRING",
+          "label": "filter_glob",
+          "help": "",
+          "default": "*.hairmesh;*.json"
+        }
+      }
+    },
+    "move_anchors": {
+      "label": "Move HairMesh Anchors",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "The move, in the model space (Y up)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "move_to_group": {
+      "label": "Move HairMesh Selection to Group",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "The group id (-1: the root level)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "with_walls": {
+          "type": "BOOLEAN",
+          "label": "Curves and Walls Together",
+          "help": "Move curves and their connected walls together: a moved curve takes the walls it drives whose other curve goes too (or is already in that group), a moved wall takes its two curves. Off: only the selected items move",
+          "default": true
+        }
+      }
+    },
+    "new_project": {
+      "label": "New HairMesh Project",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "project_ops.py",
+      "args": {
+        "name": {
+          "type": "STRING",
+          "label": "Name",
+          "help": "Project name (also the name of the text datablocks and of the .hairmesh file on export)",
+          "default": "hair-project"
+        },
+        "use_head": {
+          "type": "BOOLEAN",
+          "label": "Active Mesh Is the Head",
+          "help": "The active Mesh object's geometry becomes the project's head, in the root's local space",
+          "default": true
+        }
+      }
+    },
+    "open_modifiers": {
+      "label": "HairMesh Modifiers Tab",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {}
+    },
+    "optimize_anchors": {
+      "label": "Optimize HairMesh Anchors",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {
+        "only": {
+          "type": "BOOLEAN",
+          "label": "Only the Selected Anchors",
+          "help": "Just the selected anchors may go (the rest of their curves stays as it is), with the whole curve held to its tolerance",
+          "default": false
+        }
+      }
+    },
+    "outliner_cut": {
+      "label": "HairMesh Cut",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Item",
+          "help": "One item instead of the selection",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "outliner_expand": {
+      "label": "Expand HairMesh Group",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "outliner_move": {
+      "label": "Move in HairMesh Outliner",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "up": {
+          "type": "BOOLEAN",
+          "label": "Up",
+          "help": "Up (off: down)",
+          "default": true
+        }
+      }
+    },
+    "outliner_paste": {
+      "label": "HairMesh Paste",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "with_walls": {
+          "type": "BOOLEAN",
+          "label": "Curves and Walls Together",
+          "help": "Move curves and their connected walls together: a moved curve takes the walls it drives whose other curve goes too (or is already in that group), a moved wall takes its two curves. Off: only the selected items move",
+          "default": true
+        }
+      }
+    },
+    "outliner_reveal": {
+      "label": "Reveal in HairMesh Outliner",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {}
+    },
+    "parent_to_last": {
+      "label": "HairMesh Parent to Last Selected Group",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "with_walls": {
+          "type": "BOOLEAN",
+          "label": "Curves and Walls Together",
+          "help": "Move curves and their connected walls together: a moved curve takes the walls it drives whose other curve goes too (or is already in that group), a moved wall takes its two curves. Off: only the selected items move",
+          "default": true
+        }
+      }
+    },
+    "paste_modifier": {
+      "label": "Paste Modifier",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {}
+    },
+    "pencil_disc": {
+      "label": "NURBS Disc from a Loop",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "points_json": {
+          "type": "STRING",
+          "label": "Points",
+          "help": "The loop's points in the model's space, [[x, y, z], ...]",
+          "default": "[]"
+        },
+        "cam_dir": {
+          "type": "FLOAT",
+          "label": "View Direction",
+          "help": "The camera's direction in the model's space (the plane's normal when the loop has no area)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      }
+    },
+    "pie": {
+      "label": "HairMesh Pie",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "ops_fill.py",
+      "args": {}
+    },
+    "place_disc": {
+      "label": "Place NURBS Disc",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "point": {
+          "type": "FLOAT",
+          "label": "Point",
+          "help": "The clicked point in the model's space (the original's axes: Y up)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "profile_editor": {
+      "label": "Edit Profile",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "profile_editor.py",
+      "args": {
+        "target": {
+          "type": "ENUM",
+          "label": "Target",
+          "help": "",
+          "choices": [
+            "TUBE",
+            "PANEL"
+          ],
+          "default": "TUBE"
+        }
+      }
+    },
+    "recalc_glued_locks": {
+      "label": "Recalculate Glued Locks",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "recalc_handles": {
+      "label": "Recalculate HairMesh Handles",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "rename_item": {
+      "label": "Rename HairMesh Item",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Item",
+          "help": "The item id; -1 = the last selected item",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "name": {
+          "type": "STRING",
+          "label": "Name",
+          "help": "",
+          "default": ""
+        },
+        "tool_only": {
+          "type": "BOOLEAN",
+          "label": "Tool Only",
+          "help": "From the 3D View Generic keymap: pass the key through while the HairMesh tool is not active (Blender renames the active object then)",
+          "default": false
+        }
+      }
+    },
+    "reveal_hidden": {
+      "label": "HairMesh Reveal Hidden",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {}
+    },
+    "reverse_curves": {
+      "label": "Reverse HairMesh Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "rib_clear": {
+      "label": "Clear",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_rib.py",
+      "args": {
+        "kind": {
+          "type": "ENUM",
+          "label": "Section",
+          "help": "",
+          "choices": [
+            "EXT",
+            "OFF",
+            "GLUE"
+          ],
+          "default": "EXT"
+        },
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "The flat lock (-1: the last selected one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "rib_convert": {
+      "label": "Convert to Curves & Walls",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_rib.py",
+      "args": {
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "The flat lock (-1: the last selected one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "rib_plain": {
+      "label": "Plain Curve",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_rib.py",
+      "args": {
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "The flat lock (-1: the last selected one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "rotate_anchors": {
+      "label": "HairMesh Rotate Selection",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_transform.py",
+      "args": {
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "",
+          "choices": [
+            "NONE",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "NONE"
+        },
+        "local": {
+          "type": "BOOLEAN",
+          "label": "Local",
+          "help": "The local axes (the frame of the last anchor's curve and its groups), as the gizmo's Local",
+          "default": false
+        },
+        "plane": {
+          "type": "BOOLEAN",
+          "label": "Plane",
+          "help": "Shift+axis: the two other axes (move on their plane, scale both)",
+          "default": false
+        },
+        "value": {
+          "type": "FLOAT",
+          "label": "Value",
+          "help": "Move: the distance in the project's units; Rotate: degrees; Scale: the factor",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        },
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "Move without an axis: the offset in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis_vector": {
+          "type": "FLOAT",
+          "label": "Axis Vector",
+          "help": "Rotate without an axis: the unit axis in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Scale",
+          "help": "Scale without an axis: the factors along the model's x, y, z",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "cancel_": {
+          "type": "BOOLEAN",
+          "label": "Cancel",
+          "help": "Non-modal: apply, then cancel (the modal's Esc: everything back, no step)",
+          "default": false
+        },
+        "attach_to": {
+          "type": "INT",
+          "label": "Attach To",
+          "help": "The curve the release attached the end to (Adjust Last Operation attaches it again)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "rotate_junction": {
+      "label": "Rotate HairMesh Junction",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "Default: the last selected anchor",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "choice": {
+          "type": "INT",
+          "label": "Choice",
+          "help": "The n-th curve of the junction choices; -1: automatic",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "save_profile_preset": {
+      "label": "Save Preset",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "ops_profile.py",
+      "args": {
+        "name": {
+          "type": "STRING",
+          "label": "Name",
+          "help": "",
+          "default": "My profile"
+        }
+      }
+    },
+    "save_project": {
+      "label": "Save HairMesh Project",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "project_ops.py",
+      "args": {}
+    },
+    "scale_anchors": {
+      "label": "HairMesh Scale Selection",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_transform.py",
+      "args": {
+        "axis": {
+          "type": "ENUM",
+          "label": "Axis",
+          "help": "",
+          "choices": [
+            "NONE",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "NONE"
+        },
+        "local": {
+          "type": "BOOLEAN",
+          "label": "Local",
+          "help": "The local axes (the frame of the last anchor's curve and its groups), as the gizmo's Local",
+          "default": false
+        },
+        "plane": {
+          "type": "BOOLEAN",
+          "label": "Plane",
+          "help": "Shift+axis: the two other axes (move on their plane, scale both)",
+          "default": false
+        },
+        "value": {
+          "type": "FLOAT",
+          "label": "Value",
+          "help": "Move: the distance in the project's units; Rotate: degrees; Scale: the factor",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "default": 0.0
+        },
+        "delta": {
+          "type": "FLOAT",
+          "label": "Delta",
+          "help": "Move without an axis: the offset in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis_vector": {
+          "type": "FLOAT",
+          "label": "Axis Vector",
+          "help": "Rotate without an axis: the unit axis in the model's space",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "scale": {
+          "type": "FLOAT",
+          "label": "Scale",
+          "help": "Scale without an axis: the factors along the model's x, y, z",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 3,
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "cancel_": {
+          "type": "BOOLEAN",
+          "label": "Cancel",
+          "help": "Non-modal: apply, then cancel (the modal's Esc: everything back, no step)",
+          "default": false
+        },
+        "attach_to": {
+          "type": "INT",
+          "label": "Attach To",
+          "help": "The curve the release attached the end to (Adjust Last Operation attaches it again)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "scissors": {
+      "label": "HairMesh Scissors",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_scissors.py",
+      "args": {}
+    },
+    "segments_to_curves": {
+      "label": "HairMesh Segments to Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "select": {
+      "label": "HairMesh Select",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "Non-modal form: the anchor id clicked (with Toggle on a welded anchor of a selected curve: unweld, as Ctrl + click does)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "Non-modal form: the curve id clicked",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "wall": {
+          "type": "INT",
+          "label": "Wall",
+          "help": "Non-modal form: the wall (surface item) id clicked",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "item": {
+          "type": "INT",
+          "label": "Item",
+          "help": "Any item by id (a group row of the HairMesh Outliner, a curve, a wall): selectItem of the original",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "extend": {
+          "type": "BOOLEAN",
+          "label": "Extend",
+          "help": "Shift: add to the selection (a curve or wall: toggle it)",
+          "default": false
+        },
+        "toggle": {
+          "type": "BOOLEAN",
+          "label": "Toggle",
+          "help": "Ctrl: toggle the anchor; with a NURBS disc selected, a curve, wall or item clicked puts its group into the disc's Groups list (again: out)",
+          "default": false
+        },
+        "deselect_all": {
+          "type": "BOOLEAN",
+          "label": "Deselect All",
+          "help": "Non-modal form: clear the selection (a click in the empty space)",
+          "default": false
+        }
+      }
+    },
+    "select_all": {
+      "label": "HairMesh Select All",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {}
+    },
+    "select_circle": {
+      "label": "Circle Select",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_select.py",
+      "args": {
+        "radius": {
+          "type": "INT",
+          "label": "Radius",
+          "help": "In pixels",
+          "min": 1,
+          "max": 500,
+          "default": 25
+        }
+      }
+    },
+    "select_curve_anchors": {
+      "label": "HairMesh Curve Anchors (Double Click)",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "Non-modal form: the curve id (the selection before the double click: the current one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "near_start": {
+          "type": "BOOLEAN",
+          "label": "Near Start",
+          "help": "Non-modal form: the click was nearer the first anchor (it is selected last)",
+          "default": false
+        },
+        "extend": {
+          "type": "BOOLEAN",
+          "label": "Extend",
+          "help": "Shift: add the curve's anchors to the selection",
+          "default": false
+        }
+      }
+    },
+    "select_group": {
+      "label": "Select HairMesh Group",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "The group id (-1: nothing selected, the root level)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "extend": {
+          "type": "BOOLEAN",
+          "label": "Extend",
+          "help": "Shift: add the group to the selection (or take it out)",
+          "default": false
+        }
+      }
+    },
+    "select_item": {
+      "label": "Select HairMesh Item",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Item",
+          "help": "The item id (a group, a curve, a wall, ...)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "extend": {
+          "type": "BOOLEAN",
+          "label": "Extend",
+          "help": "Shift: add to the selection (or take out)",
+          "default": false
+        },
+        "contents": {
+          "type": "BOOLEAN",
+          "label": "Contents",
+          "help": "Ctrl on a group: select everything inside it (with a NURBS disc selected, Ctrl on any row puts its group into the disc's Groups list)",
+          "default": false
+        },
+        "rename": {
+          "type": "BOOLEAN",
+          "label": "Rename",
+          "help": "A double click: select and open the rename dialog",
+          "default": false
+        }
+      }
+    },
+    "select_lock_curves": {
+      "label": "Select Lock Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "select_wall": {
+      "label": "Select HairMesh Wall",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {
+        "wall": {
+          "type": "INT",
+          "label": "Wall",
+          "help": "The wall item id",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "extend": {
+          "type": "BOOLEAN",
+          "label": "Extend",
+          "help": "Add to the selection (toggle)",
+          "default": false
+        }
+      }
+    },
+    "select_wall_curves": {
+      "label": "Select HairMesh Wall Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {
+        "which": {
+          "type": "ENUM",
+          "label": "Which",
+          "help": "",
+          "choices": [
+            "A",
+            "B",
+            "BOTH"
+          ],
+          "default": "BOTH"
+        }
+      }
+    },
+    "selection_colors_reset": {
+      "label": "Reset Selection Colors",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "prefs.py",
+      "args": {}
+    },
+    "separate_group_x": {
+      "label": "Separate X Junctions",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_xjunc.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "The group (default: the selected group)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "separate_x": {
+      "label": "Separate Zones at This X",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_xjunc.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "The X anchor (default: the last selected anchor)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "set_cut_mode": {
+      "label": "Scissors Mode",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_scissors.py",
+      "args": {
+        "mode": {
+          "type": "ENUM",
+          "label": "Mode",
+          "help": "",
+          "choices": [
+            "CURVE",
+            "SURFACE",
+            "SPLIT"
+          ],
+          "default": "CURVE"
+        }
+      }
+    },
+    "set_guide_mode": {
+      "label": "Guides Mode",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_guides.py",
+      "args": {
+        "mode": {
+          "type": "ENUM",
+          "label": "Mode",
+          "help": "",
+          "choices": [
+            "LINE",
+            "DISC",
+            "PENCIL"
+          ],
+          "default": "LINE"
+        }
+      }
+    },
+    "set_head": {
+      "label": "Set HairMesh Head",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "project_ops.py",
+      "args": {}
+    },
+    "set_mod_tab": {
+      "label": "Modifiers Tab",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {
+        "tab": {
+          "type": "ENUM",
+          "label": "tab",
+          "help": "",
+          "choices": [
+            "PROFILE",
+            "EXTRA",
+            "TOPOLOGY"
+          ],
+          "default": "PROFILE"
+        }
+      }
+    },
+    "set_subtool": {
+      "label": "HairMesh Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "subtool": {
+          "type": "ENUM",
+          "label": "Sub-tool",
+          "help": "",
+          "choices": [
+            "SELECT",
+            "DRAW",
+            "SCISSORS",
+            "GUIDES",
+            "CROWN",
+            "BRUSH",
+            "EDGES"
+          ],
+          "default": "SELECT"
+        },
+        "activate": {
+          "type": "BOOLEAN",
+          "label": "Activate the Tool",
+          "help": "Also switch to the HairMesh tool when it is not active (the buttons of the N panel and the menus; the tool keys never do this)",
+          "default": false
+        }
+      }
+    },
+    "set_topo_tab": {
+      "label": "Topology Tab",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {
+        "tab": {
+          "type": "ENUM",
+          "label": "tab",
+          "help": "",
+          "choices": [
+            "CAP",
+            "FILL",
+            "DENSITY",
+            "EVEN",
+            "SHELL"
+          ],
+          "default": "CAP"
+        }
+      }
+    },
+    "shell_back": {
+      "label": "Back to Painting",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_topology.py",
+      "args": {}
+    },
+    "show_in_workspace": {
+      "label": "Show HairMesh in This Workspace",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "owner.py",
+      "args": {}
+    },
+    "smooth_drag": {
+      "label": "HairMesh Anchor Smoothness",
+      "methods": [
+        "execute",
+        "invoke",
+        "modal"
+      ],
+      "mode": "exec",
+      "source": "ops_select.py",
+      "args": {
+        "value": {
+          "type": "FLOAT",
+          "label": "Smoothness",
+          "help": "Non-modal form: set this smoothness on the selected anchors",
+          "min": -1.0,
+          "max": 1.0,
+          "default": -1.0
+        }
+      }
+    },
+    "snap_mirror_plane": {
+      "label": "Snap to Mirror Plane",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "solo": {
+      "label": "Solo",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_isolate.py",
+      "args": {}
+    },
+    "split_at_anchor": {
+      "label": "Split HairMesh Curve at Anchor",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "Default: the last selected anchor",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "split_ends": {
+      "label": "Split Ends",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_split.py",
+      "args": {
+        "point": {
+          "type": "FLOAT",
+          "label": "Point",
+          "help": "Non-modal form: the click in region pixels (x, y)",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 2,
+          "default": [
+            0.0,
+            0.0
+          ]
+        },
+        "view_matrix": {
+          "type": "FLOAT",
+          "label": "View",
+          "help": "Non-modal form: the view's perspective matrix (world to clip, row by row) the click was made in",
+          "min": -3.4028234663852886e+38,
+          "max": 3.4028234663852886e+38,
+          "size": 16,
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "region_size": {
+          "type": "INT",
+          "label": "Region",
+          "help": "Non-modal form: the width and height of the region the click was made in",
+          "min": -2147483648,
+          "max": 2147483647,
+          "size": 2,
+          "default": [
+            1,
+            1
+          ]
+        },
+        "spread": {
+          "type": "INT",
+          "label": "Spread",
+          "help": "Non-modal form: the Spread in pixels (0: the one of the Scissors page)",
+          "min": 0,
+          "max": 300,
+          "default": 0
+        }
+      }
+    },
+    "split_ends_session": {
+      "label": "Split Ends Session",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_split.py",
+      "args": {}
+    },
+    "step_from_object": {
+      "label": "Loop Step from Object Height",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "subtool_brush": {
+      "label": "HairMesh Brush Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "subtool_crown": {
+      "label": "HairMesh Crown Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "subtool_draw": {
+      "label": "HairMesh Draw Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "subtool_edges": {
+      "label": "HairMesh Edges Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "subtool_guides": {
+      "label": "HairMesh Guides Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "subtool_scissors": {
+      "label": "HairMesh Scissors Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "subtool_select": {
+      "label": "HairMesh Select Sub-tool",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "pass_through": {
+          "type": "BOOLEAN",
+          "label": "Pass Through",
+          "help": "Already on this sub-tool: let Blender have the key (Esc) instead of swallowing it (1 / 2 / 3, K)",
+          "default": false
+        }
+      }
+    },
+    "tick_all": {
+      "label": "Tick Every HairMesh Group for Conversion",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "on": {
+          "type": "BOOLEAN",
+          "label": "On",
+          "help": "Tick every group (else untick every group)",
+          "default": true
+        }
+      }
+    },
+    "tick_group": {
+      "label": "Tick HairMesh Group for Conversion",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "group": {
+          "type": "INT",
+          "label": "Group",
+          "help": "",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "on": {
+          "type": "BOOLEAN",
+          "label": "On",
+          "help": "Tick (else untick); unset: toggle",
+          "default": true
+        },
+        "toggle": {
+          "type": "BOOLEAN",
+          "label": "Toggle",
+          "help": "",
+          "default": true
+        },
+        "only": {
+          "type": "BOOLEAN",
+          "label": "Only This",
+          "help": "Tick this group alone (the others are unticked)",
+          "default": false
+        }
+      }
+    },
+    "tick_top": {
+      "label": "Tick Top HairMesh Groups for Conversion",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {}
+    },
+    "toggle_block": {
+      "label": "HairMesh Sheet Block",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "key": {
+          "type": "STRING",
+          "label": "Block",
+          "help": "",
+          "default": ""
+        },
+        "default": {
+          "type": "BOOLEAN",
+          "label": "Open by Default",
+          "help": "",
+          "default": true
+        }
+      }
+    },
+    "toggle_guide_power": {
+      "label": "HairMesh Guide On / Off",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Item",
+          "help": "A guide, or a group holding guides",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "toggle_tool": {
+      "label": "Toggle HairMesh Tool",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {}
+    },
+    "toggle_visible": {
+      "label": "Hide / Show HairMesh Item",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_outliner.py",
+      "args": {
+        "item": {
+          "type": "INT",
+          "label": "Item",
+          "help": "The item id; -1 = the head",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "tube_auto_radius": {
+      "label": "Auto Radius",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {}
+    },
+    "tube_same_profile": {
+      "label": "Same Profile",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_profile.py",
+      "args": {
+        "k": {
+          "type": "INT",
+          "label": "Part",
+          "help": "",
+          "min": 1,
+          "max": 2,
+          "default": 1
+        }
+      }
+    },
+    "undo_step": {
+      "label": "Undo",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "redo": {
+          "type": "BOOLEAN",
+          "label": "Redo",
+          "help": "",
+          "default": false
+        }
+      }
+    },
+    "unite_locks": {
+      "label": "Unite Locks (Y / X Junction)",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "unparent": {
+      "label": "HairMesh Unparent to Root",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_groups.py",
+      "args": {
+        "with_walls": {
+          "type": "BOOLEAN",
+          "label": "Curves and Walls Together",
+          "help": "Move curves and their connected walls together: a moved curve takes the walls it drives whose other curve goes too (or is already in that group), a moved wall takes its two curves. Off: only the selected items move",
+          "default": true
+        }
+      }
+    },
+    "unweld_anchor": {
+      "label": "Unweld HairMesh Anchor",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "The welded anchor (default: the last selected one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "curve": {
+          "type": "INT",
+          "label": "Curve",
+          "help": "The curve that gets its own anchor (default: the selected curves)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "volume_key": {
+      "label": "Create HairMesh Volume Lock",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "wall_cut": {
+      "label": "HairMesh Wall Cut",
+      "methods": [
+        "invoke",
+        "modal"
+      ],
+      "mode": "interactive",
+      "source": "ops_scissors.py",
+      "args": {
+        "wall": {
+          "type": "INT",
+          "label": "Wall",
+          "help": "The wall to cut (-1: the one under the cursor)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    },
+    "wall_cut_apply": {
+      "label": "Cut the Wall",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_scissors.py",
+      "args": {
+        "spec": {
+          "type": "STRING",
+          "label": "Cut",
+          "help": "Non-modal form: {\"wall\": id, \"start\": {\"side\": 0, \"anchor\": id} or {\"side\": 0, \"seg\": k, \"u\": x}, \"pts\": [[r, t], ...], \"end\": {...}} — r, t: wall coordinates",
+          "default": ""
+        }
+      }
+    },
+    "wall_cut_cancel": {
+      "label": "Cancel the Wall Cut",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_scissors.py",
+      "args": {}
+    },
+    "wall_cut_remove": {
+      "label": "Remove the Last Anchor",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_scissors.py",
+      "args": {}
+    },
+    "wall_key": {
+      "label": "Create HairMesh Wall",
+      "methods": [
+        "execute",
+        "invoke"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "weld": {
+      "label": "Weld HairMesh Anchors",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_weld.py",
+      "args": {
+        "a": {
+          "type": "INT",
+          "label": "Anchor A",
+          "help": "The anchor dropped (it goes away)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "b": {
+          "type": "INT",
+          "label": "Anchor B",
+          "help": "The anchor it was dropped on (the shared one afterwards)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "mode": {
+          "type": "ENUM",
+          "label": "How",
+          "help": "",
+          "choices": [
+            "WELD",
+            "REVERSE",
+            "JOIN"
+          ],
+          "default": "WELD"
+        }
+      }
+    },
+    "weld_dismiss": {
+      "label": "Don't Weld",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "ops_weld.py",
+      "args": {}
+    },
+    "why": {
+      "label": "Note",
+      "methods": [
+        "execute"
+      ],
+      "mode": "manual",
+      "source": "tool.py",
+      "args": {
+        "why": {
+          "type": "STRING",
+          "label": "Why",
+          "help": "",
+          "default": ""
+        }
+      }
+    },
+    "x_path_walls": {
+      "label": "Create HairMesh Walls Around the X",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_walls.py",
+      "args": {}
+    },
+    "zip_curves": {
+      "label": "Zip the Curves",
+      "methods": [
+        "execute"
+      ],
+      "mode": "exec",
+      "source": "ops_zip.py",
+      "args": {
+        "anchor": {
+          "type": "INT",
+          "label": "Anchor",
+          "help": "The shared anchor (default: the last selected one)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        },
+        "side": {
+          "type": "ENUM",
+          "label": "Side",
+          "help": "",
+          "choices": [
+            "UP",
+            "DOWN"
+          ],
+          "default": "UP"
+        },
+        "target": {
+          "type": "INT",
+          "label": "Onto",
+          "help": "The curve whose part becomes the trunk (-1: the averaged position)",
+          "min": -2147483648,
+          "max": 2147483647,
+          "default": -1
+        }
+      }
+    }
+  },
+  "settings": {
+    "subtool": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Sub-tool",
+      "help": "",
+      "choices": [
+        "SELECT",
+        "DRAW",
+        "SCISSORS",
+        "GUIDES",
+        "CROWN",
+        "BRUSH",
+        "EDGES"
+      ],
+      "default": "SELECT"
+    },
+    "cut_mode": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Scissors",
+      "help": "",
+      "choices": [
+        "CURVE",
+        "SURFACE",
+        "SPLIT"
+      ],
+      "default": "CURVE"
+    },
+    "guide_mode": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Guides",
+      "help": "",
+      "choices": [
+        "LINE",
+        "DISC",
+        "PENCIL"
+      ],
+      "default": "LINE"
+    },
+    "draw_anchors": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "New Anchors",
+      "help": "Set how the anchors placed by the Draw sub-tool are born",
+      "choices": [
+        "SMOOTH",
+        "SHARP"
+      ],
+      "default": "SMOOTH"
+    },
+    "draw_mode": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Mode",
+      "help": "Set how the Draw sub-tool makes a curve",
+      "choices": [
+        "ANCHORS",
+        "FREEHAND",
+        "LOCK"
+      ],
+      "default": "ANCHORS"
+    },
+    "draw_project": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Project On",
+      "help": "Set what a stroke lands on",
+      "choices": [
+        "SURFACE",
+        "HEAD"
+      ],
+      "default": "SURFACE"
+    },
+    "draw_distance": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "Distance from Head",
+      "help": "Lift the finished curve off the surface it was drawn on, as a share of the model size (0: on the surface). The default is what a click of Anchors lifts",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 1.2000000476837158
+    },
+    "draw_simplify": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "Simplify",
+      "help": "Follow the stroke with fewer anchors, for a smoother curve (0: the closest fit)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "draw_simplify_mode": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Simplify",
+      "help": "Set how a stroke picks its anchors",
+      "choices": [
+        "TOLERANCE",
+        "COUNT"
+      ],
+      "default": "TOLERANCE"
+    },
+    "draw_count": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "INT",
+      "label": "Anchors",
+      "help": "Set how many anchors a stroke makes, spread evenly along it",
+      "min": 2,
+      "max": 500,
+      "default": 8
+    },
+    "crown_sym": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Symmetric",
+      "help": "New crowns are symmetric across the head's center (X): either side drives the other",
+      "default": true
+    },
+    "item_name": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "STRING",
+      "label": "Name",
+      "help": "The name of the selected item (the last one selected: a group, a curve, a wall...): type here to rename it",
+      "default": ""
+    },
+    "live_preview": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Live Preview",
+      "help": "Show the walls between the curves as meshes (one \"<group> live\" object per group), rebuilt after every edit",
+      "default": true
+    },
+    "drag_on_head": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Drag on Head",
+      "help": "Dragged anchors follow the head surface under the cursor, lifted off it as the Draw tool places them (1.2 % of the model size); off the head they move on the plane facing the view. Shift still slides along a curve",
+      "default": false
+    },
+    "gizmo_mode": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Gizmo",
+      "help": "The gizmo on the selected anchors (Select sub-tool)",
+      "choices": [
+        "NONE",
+        "TRANSLATE",
+        "ROTATE",
+        "SCALE"
+      ],
+      "default": "NONE"
+    },
+    "gizmo_space": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Gizmo Axes",
+      "help": "",
+      "choices": [
+        "WORLD",
+        "LOCAL"
+      ],
+      "default": "WORLD"
+    },
+    "gizmo_lock_x": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Lock X",
+      "help": "The gizmo never moves the anchors along X (its X handles hide)",
+      "default": false
+    },
+    "gizmo_lock_y": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Lock Y",
+      "help": "The gizmo never moves the anchors along Y (its Y handles hide)",
+      "default": false
+    },
+    "gizmo_lock_z": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Lock Z",
+      "help": "The gizmo never moves the anchors along Z (its Z handles hide)",
+      "default": false
+    },
+    "sel_curves": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "STRING",
+      "label": "Selected curves",
+      "help": "JSON list of curve ids (the model, not objects)",
+      "default": "[]"
+    },
+    "sel_anchors": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "STRING",
+      "label": "Selected anchors",
+      "help": "JSON list of anchor ids",
+      "default": "[]"
+    },
+    "edge_sel": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "STRING",
+      "label": "Selected edges",
+      "help": "S.edges of the Edges tool: JSON with the mesh id, its data token, the edges in order and the last picked one",
+      "default": ""
+    },
+    "wall_flip": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Bulge to the Other Side",
+      "help": "The bulge goes to the other side of the wall",
+      "default": false
+    },
+    "wall_clean": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Clean Topology",
+      "help": "The loops on this wall go straight across it, evenly and parallel — the cleanest topology; where a slant is unavoidable it goes into the neighboring walls of the lock. Applies to all selected walls",
+      "default": false
+    },
+    "wall_b2on": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Second Surface",
+      "help": "A second wall between the same two curves with its own settings — together they make a closed lock (e.g. triangular). Available when Bulge is not 0",
+      "default": false
+    },
+    "wall_b2flip": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Second: Bulge to the Other Side",
+      "help": "The second surface bulges to the other side",
+      "default": false
+    },
+    "group_name": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "STRING",
+      "label": "Name",
+      "help": "The group name (its collection follows the model)",
+      "default": ""
+    },
+    "group_color": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "Marker Color",
+      "help": "The color of the group: its curves and its live walls show it, and its converted meshes too in Viewport Shading > Color > Object (their materials are not changed). The topmost colored group above an item covers the colors below it: then the sheet says \"Color from\" that group and this swatch, locked, shows that group’s color (the group’s own comes back when that one is cleared). Clear Color (or a right click) takes the color away",
+      "min": 0.0,
+      "max": 1.0,
+      "size": 3,
+      "default": [
+        0.29019609093666077,
+        0.49803921580314636,
+        0.8392156958580017
+      ]
+    },
+    "group_visible": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Visible",
+      "help": "Show the group: its curves, anchors and live walls (the eye and the monitor of the collection itself belong to Blender and are not kept in step, since disabling the active collection would make it inactive)",
+      "default": false
+    },
+    "group_guides": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Curves & Anchors",
+      "help": "Auto: curves and anchors are shown only while working with something inside this group",
+      "choices": [
+        "auto",
+        "show",
+        "hide"
+      ],
+      "default": "auto"
+    },
+    "group_container": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Container",
+      "help": "Sub-groups inside are converted each on its own (never merged with each other)",
+      "default": false
+    },
+    "group_loose": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Free Curves Visible",
+      "help": "Curves joined to no wall and no modifier stay shown while the group is not worked on (Auto mode)",
+      "default": false
+    },
+    "group_sym_on": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Symmetry",
+      "help": "Mirror everything inside this group: the mirrored half shows live and goes into the mesh on Convert (a group converted inside one above it is mirrored by the Symmetry of that group there)",
+      "default": false
+    },
+    "group_sym_axis": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "ENUM",
+      "label": "Axis",
+      "help": "The mirror axis (the plane goes through the head center)",
+      "choices": [
+        "x",
+        "y",
+        "z"
+      ],
+      "default": "x"
+    },
+    "group_ticked": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Convert This Group",
+      "help": "Ticked for conversion: the Conversion sliders edit it and Convert makes its mesh",
+      "default": false
+    },
+    "settings_xray": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "X-Ray",
+      "help": "How much the curves and anchors show through the head and the walls (0: hidden behind them)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "settings_show_anchors": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Anchors",
+      "help": "Show every anchor; hidden, the selected ones too, and none can be clicked",
+      "default": false
+    },
+    "settings_show_curves": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "BOOLEAN",
+      "label": "Curves",
+      "help": "Show every curve; hidden, the selected ones too, and no curve or guide line can be clicked",
+      "default": false
+    },
+    "settings_anchor_opacity": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "Anchor Opacity",
+      "help": "How much the anchors show in the viewport",
+      "min": 0.05000000074505806,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "settings_curve_opacity": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "Curve Opacity",
+      "help": "How much the curves show in the viewport",
+      "min": 0.05000000074505806,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "settings_guide_opacity": {
+      "owner": "scene",
+      "group": "hairmesh",
+      "type": "FLOAT",
+      "label": "Guide Opacity",
+      "help": "How much the guide lines show in the viewport",
+      "min": 0.05000000074505806,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "mod_tab": {
+      "owner": "scene",
+      "group": "hairmesh_profile",
+      "type": "ENUM",
+      "label": "Modifiers",
+      "help": "",
+      "choices": [
+        "PROFILE",
+        "EXTRA",
+        "TOPOLOGY"
+      ],
+      "default": "PROFILE"
+    },
+    "mod_preset": {
+      "owner": "scene",
+      "group": "hairmesh_profile",
+      "type": "ENUM",
+      "label": "Profile",
+      "help": "The profile Apply sweeps along the selected curves: a built-in preset or a saved one",
+      "choices": [
+        "Quad",
+        "Trapezoid",
+        "Triangle",
+        "Circle",
+        "Half circle"
+      ],
+      "dynamic": true
+    },
+    "topo_tab": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "ENUM",
+      "label": "Topology",
+      "help": "",
+      "choices": [
+        "CAP",
+        "FILL",
+        "DENSITY",
+        "EVEN",
+        "SHELL"
+      ],
+      "default": "CAP"
+    },
+    "cap_def_mode": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "ENUM",
+      "label": "Fill",
+      "help": "How the cap fills the hole: quads, a point or the fewest triangles",
+      "choices": [
+        "QUAD",
+        "POINT",
+        "TRIS"
+      ],
+      "default": "QUAD"
+    },
+    "cap_def_start": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "BOOLEAN",
+      "label": "Start (Root)",
+      "help": "Close the start of every lock (the curves' first anchors)",
+      "default": true
+    },
+    "cap_def_end": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "BOOLEAN",
+      "label": "End (If Open)",
+      "help": "Close the end too when it is open (a pointed tip needs no cap)",
+      "default": true
+    },
+    "cap_def_size": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Size",
+      "help": "How far the cap is pushed out of the lock's end and in towards its middle — new rings, the lock's own last row stays (0: a flat cap)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "cap_def_segs": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "INT",
+      "label": "Segments",
+      "help": "Rings across the bevel",
+      "min": 1,
+      "max": 8,
+      "default": 2
+    },
+    "cap_def_round": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Roundness",
+      "help": "0%: a straight chamfer, 100%: a round arc",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "skin_def_open": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "BOOLEAN",
+      "label": "Also Between Open Curves",
+      "help": "Edge curves of the group (used by at most one wall) get a wall to their nearest neighbor — as when two curves are picked to create a wall",
+      "default": false
+    },
+    "even_def_str": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "How strongly the loops are evened out where the mask is painted (and by the painted strength)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "tip_def_dens": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Density",
+      "help": "Loop density where the mask is painted: ×2 twice as many loops, ×0.5 half as many (in between: by the painted strength)",
+      "min": 0.25,
+      "max": 4.0,
+      "default": 1.5
+    },
+    "cap_def_size_unit": {
+      "owner": "scene",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Size",
+      "help": "How far the cap is pushed out of the lock's end and in towards its middle — new rings, the lock's own last row stays (0: a flat cap)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "brush_radius": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "INT",
+      "label": "Radius",
+      "help": "The brush circle in pixels ([ / ] or F in the viewport)",
+      "min": 8,
+      "max": 800,
+      "default": 70
+    },
+    "brush_hardness": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Hardness",
+      "help": "The share of the radius painting at full strength (Shift+F in the viewport); softer outside",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.30000001192092896
+    },
+    "brush_weight_kind": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "ENUM",
+      "label": "Paints",
+      "help": "",
+      "choices": [
+        "MASK",
+        "THICK",
+        "TWIST"
+      ],
+      "default": "MASK"
+    },
+    "brush_weight_mode": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "ENUM",
+      "label": "Mode",
+      "help": "",
+      "choices": [
+        "ADD",
+        "ABS"
+      ],
+      "default": "ADD"
+    },
+    "brush_mask_strength": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "How much a stroke paints the mask (100%: masked)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "brush_thick_intensity": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Intensity",
+      "help": "-100% thinner (to a point) … +100% twice as thick; 0 paints nothing",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "brush_twist_strength": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "-100% counterclockwise … +100% clockwise (by the twist angle at 100%)",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    "brush_tip_strength": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "How much a stroke paints where the density works",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "brush_even_strength": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "How much a stroke paints where the loops are evened out",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "brush_shell_strength": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "How much a stroke paints the stretch the proxy shell covers",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "brush_shell_through": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "BOOLEAN",
+      "label": "Paint Through (Hidden Walls Too)",
+      "help": "Paint also the walls hidden from the view: the far side of the lock, locks behind others. Off: only what is seen",
+      "default": false
+    },
+    "brush_tip_through": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "BOOLEAN",
+      "label": "Paint Through (Hidden Locks Too)",
+      "help": "Paint also the locks hidden from the view: the far side of the lock, locks behind others. Off: only what is seen",
+      "default": false
+    },
+    "brush_even_through": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "BOOLEAN",
+      "label": "Paint Through (Hidden Locks Too)",
+      "help": "Paint also the locks hidden from the view: the far side of the lock, locks behind others. Off: only what is seen",
+      "default": false
+    },
+    "brush_anchor_mode": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "ENUM",
+      "label": "Mode",
+      "help": "",
+      "choices": [
+        "SCREEN",
+        "SURFACE"
+      ],
+      "default": "SCREEN"
+    },
+    "lock_width": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "INT",
+      "label": "Width",
+      "help": "Set the width of the lock at the next point, on the screen: the circle at the cursor ([ / ], F or Ctrl + right drag in the viewport)",
+      "min": 6,
+      "max": 800,
+      "default": 60
+    },
+    "brush_rib_kind": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "ENUM",
+      "label": "Paints",
+      "help": "",
+      "choices": [
+        "EXT",
+        "OFF",
+        "GLUE"
+      ],
+      "default": "EXT"
+    },
+    "brush_rib_strength": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "Set how much one stroke paints",
+      "min": 0.05000000074505806,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "brush_rib_intensity": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "FLOAT",
+      "label": "Intensity",
+      "help": "Set how much one stroke paints",
+      "min": 0.05000000074505806,
+      "max": 1.0,
+      "default": 0.5
+    },
+    "split_spread": {
+      "owner": "window_manager",
+      "group": "hairmesh_brush",
+      "type": "INT",
+      "label": "Spread",
+      "help": "How far each end moves from where the tip was, in screen pixels: the circle at the cursor",
+      "min": 2,
+      "max": 300,
+      "default": 30
+    },
+    "group_step": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Loop Step",
+      "help": "Distance between neighboring loops along the lock (0: the default, the head height / 24). Set it from the height of the active object with the button beside. With nothing ticked it is the project loop step: the step of the locks outside every group and of new groups, the one the groups are compared with (≠), and how close welded trunks of two locks must be to share a loop (a tenth of it)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "group_dev": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Deviation",
+      "help": "How much a loop's size may differ from the loop step, by the curvature: a step of 10 and Deviation 50% give loops from 5 to 15 (shorter on bends, longer on straight parts or where loops must line up). Gaps longer than step × (1 + deviation) always get extra loops",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "group_straighten": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Fix Sharp Angles",
+      "help": "Fixes sharp diagonal loops: loop edges are turned square to their walls. A narrow strip between close curves is kept straight across first — the slant left goes into the wide walls. Higher — more places are fixed and more strongly",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "group_loop_orient": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Loop Direction",
+      "help": "Set the direction of the loops: 0 — horizontal (aligned across locks); 1 — perpendicular to the lock. Steep parts stay aligned across locks either way",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "group_tip_mode": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "ENUM",
+      "label": "Tips",
+      "help": "Point: all columns meet in one vertex. Gradual: one column is removed per loop towards the tip (one triangle per loop)",
+      "choices": [
+        "point",
+        "gradual"
+      ],
+      "default": "point"
+    },
+    "group_relax": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Relax Loop Spacing",
+      "help": "Evens out the loop spacing along every curve (guide and shared loops stay in place)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "group_merge_trunks": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "BOOLEAN",
+      "label": "Merge Shared Trunks",
+      "help": "Where locks run along welded curves (a common trunk), weld their coincident vertices and remove the double walls: facing walls both go, same-facing walls keep one",
+      "default": false
+    },
+    "group_proxy": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "BOOLEAN",
+      "label": "Detail Proxy",
+      "help": "Place the loops of a lock with detail on it (a dent, a groove, curves forking inside it: X / Y) as on the simple tube around the detail, and carry them over to the detailed curves: straight rings instead of chevrons. Loops get up to 15% denser there. Places where locks part (welded trunks, forks) are not touched; a simple tube is built as before",
+      "default": false
+    },
+    "conv_step": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Loop Step",
+      "help": "Distance between neighboring loops along the lock (0: the default, the head height / 24). Set it from the height of the active object with the button beside. With nothing ticked it is the project loop step: the step of the locks outside every group and of new groups, the one the groups are compared with (≠), and how close welded trunks of two locks must be to share a loop (a tenth of it)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "conv_dev": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Deviation",
+      "help": "How much a loop's size may differ from the loop step, by the curvature: a step of 10 and Deviation 50% give loops from 5 to 15 (shorter on bends, longer on straight parts or where loops must line up). Gaps longer than step × (1 + deviation) always get extra loops",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "conv_straighten": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Fix Sharp Angles",
+      "help": "Fixes sharp diagonal loops: loop edges are turned square to their walls. A narrow strip between close curves is kept straight across first — the slant left goes into the wide walls. Higher — more places are fixed and more strongly",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "conv_loop_orient": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Loop Direction",
+      "help": "Set the direction of the loops: 0 — horizontal (aligned across locks); 1 — perpendicular to the lock. Steep parts stay aligned across locks either way",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "conv_tip_mode": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "ENUM",
+      "label": "Tips",
+      "help": "Point: all columns meet in one vertex. Gradual: one column is removed per loop towards the tip (one triangle per loop)",
+      "choices": [
+        "point",
+        "gradual"
+      ],
+      "default": "point"
+    },
+    "conv_relax": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Relax Loop Spacing",
+      "help": "Evens out the loop spacing along every curve (guide and shared loops stay in place)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "conv_merge_trunks": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "BOOLEAN",
+      "label": "Merge Shared Trunks",
+      "help": "Where locks run along welded curves (a common trunk), weld their coincident vertices and remove the double walls: facing walls both go, same-facing walls keep one",
+      "default": false
+    },
+    "conv_proxy": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "BOOLEAN",
+      "label": "Detail Proxy",
+      "help": "Place the loops of a lock with detail on it (a dent, a groove, curves forking inside it: X / Y) as on the simple tube around the detail, and carry them over to the detailed curves: straight rings instead of chevrons. Loops get up to 15% denser there. Places where locks part (welded trunks, forks) are not touched; a simple tube is built as before",
+      "default": false
+    },
+    "conv_merge_dist": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Merge Distance",
+      "help": "Set how far apart vertices of locks welded along a trunk may lie to be welded into one. Auto: a quarter of the loop step (0 or the button beside). Lock tips are never welded. Convert reads it with Merge Shared Trunks on",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "group_step_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Loop Step",
+      "help": "Distance between neighboring loops along the lock (0: the default, the head height / 24). Set it from the height of the active object with the button beside. With nothing ticked it is the project loop step: the step of the locks outside every group and of new groups, the one the groups are compared with (≠), and how close welded trunks of two locks must be to share a loop (a tenth of it)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "conv_step_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Loop Step",
+      "help": "Distance between neighboring loops along the lock (0: the default, the head height / 24). Set it from the height of the active object with the button beside. With nothing ticked it is the project loop step: the step of the locks outside every group and of new groups, the one the groups are compared with (≠), and how close welded trunks of two locks must be to share a loop (a tenth of it)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "conv_merge_dist_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_conv",
+      "type": "FLOAT",
+      "label": "Merge Distance",
+      "help": "Set how far apart vertices of locks welded along a trunk may lie to be welded into one. Auto: a quarter of the loop step (0 or the button beside). Lock tips are never welded. Convert reads it with Merge Shared Trunks on",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "crown_rings": {
+      "owner": "window_manager",
+      "group": "hairmesh_crown",
+      "type": "INT",
+      "label": "Rings",
+      "help": "Rings between the lower connector and the parting line (0: from the loop step)",
+      "min": 0,
+      "max": 40,
+      "default": 0
+    },
+    "crown_whorl": {
+      "owner": "window_manager",
+      "group": "hairmesh_crown",
+      "type": "ENUM",
+      "label": "Whorl",
+      "help": "Where many loops meet at the whorl",
+      "choices": [
+        "MERGE",
+        "SEAM"
+      ],
+      "default": "MERGE"
+    },
+    "guide_radius": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Influence Radius",
+      "help": "Zone along the lock around the guide where the loops become parallel to it, as a share of the head height (green while the guide is selected and for a moment after a change). 0: only the loop on the guide",
+      "min": 0.0,
+      "max": 0.5,
+      "default": 0.0
+    },
+    "guide_blend": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Blend",
+      "help": "0: every loop in the radius is parallel to the guide (the whole zone light green); higher: from the edge of the radius inwards the loops mix back to their own positions (the zone darkens from its edges). Loop Density and Priority fade the same way",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "guide_density": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Loop Density",
+      "help": "More (or fewer) loops inside the zone. ×1: no extra loops, the guide only aligns them. Fades like the guide: Blend 0, the whole zone gets the density; Blend 50 %, mainly round the center, weaker towards the edge",
+      "min": 0.25,
+      "max": 5.0,
+      "default": 0.0
+    },
+    "guide_priority": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Priority",
+      "help": "How strongly the guide wins inside its zone over the other loop algorithms (loops from neighboring locks, Fix Sharp Angles, Relax, Deviation on bends, Y junction loops): at 100 % the loops there take the guide loop's direction. From 50 % on it also overrides the loop a Y junction gets. Follows the zone weight",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "guide_local": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "BOOLEAN",
+      "label": "Only Its Own Locks",
+      "help": "On: the guide shapes only the locks whose curves it crosses. Off: locks welded to these locks along a trunk take the guide loops there too",
+      "default": false
+    },
+    "guide_excl_mode": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "ENUM",
+      "label": "Groups",
+      "help": "Exclude: the guide shapes every lock it crosses except those in the listed groups. Only: it shapes only the locks in the listed groups (an empty list: every lock)",
+      "choices": [
+        "EXCLUDE",
+        "ONLY"
+      ],
+      "default": "EXCLUDE"
+    },
+    "guide_r_out": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Outer Radius",
+      "help": "Set the disc's outer ring, in the scene's length unit: every point moves radially by the change, so hand deformations are kept (it stays outside the inner ring)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "guide_r_in": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Inner Radius",
+      "help": "Set the disc's inner ring (the hole), in the scene's length unit: every point moves radially by the change (it stays inside the outer ring)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "guide_r_out_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Outer Radius",
+      "help": "Set the disc's outer ring, in the scene's length unit: every point moves radially by the change, so hand deformations are kept (it stays outside the inner ring)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "guide_r_in_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_guide",
+      "type": "FLOAT",
+      "label": "Inner Radius",
+      "help": "Set the disc's inner ring (the hole), in the scene's length unit: every point moves radially by the change (it stays inside the outer ring)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "rib_smooth": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Profile Smoothing",
+      "help": "Even out the width and the rotation along the lock: 0 keeps them exactly as set at the anchors, more makes smoother changes between them",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "rib_tip": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Tip",
+      "help": "Set the share of the length over which the tip narrows to a point (0: a cut end)",
+      "min": 0.0,
+      "max": 0.800000011920929,
+      "default": 0.0
+    },
+    "rib_ext_inv": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "BOOLEAN",
+      "label": "Invert",
+      "help": "Push the extrusion out to the other side of the ribbon",
+      "default": false
+    },
+    "rib_ext_h": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Depth",
+      "help": "Set how far 100% of the Extrude weight pushes the ribbon out, in half widths of the lock",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 0.0
+    },
+    "rib_ext_fade": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Fade to Tip",
+      "help": "Set the share of the length at the tip over which the extrusion dies out",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "rib_off_fade": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Fade to Tip",
+      "help": "Set the share of the length at the tip over which the offset dies out",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "rib_anchor_w": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Width",
+      "help": "Set the width of the lock at the selected anchors (Profile Smoothing evens it out along the lock)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "rib_anchor_r": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Rotation",
+      "help": "Turn the lock around its middle line at the selected anchors (in between it turns gradually)",
+      "min": -3.1415927410125732,
+      "max": 3.1415927410125732,
+      "default": 0.0
+    },
+    "rib_anchor_w_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_rib",
+      "type": "FLOAT",
+      "label": "Width",
+      "help": "Set the width of the lock at the selected anchors (Profile Smoothing evens it out along the lock)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "anchor_smooth": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Smoothness",
+      "help": "Smoothness of the selected anchors (0: a corner, 1: a full arc); B + a left drag does the same in the viewport",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "curve_round": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Roundness",
+      "help": "0: smooth spline (with 3 anchors a parabola); 1: every bend follows the circular arc through its anchors. Applies to all selected curves",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "curve_fair": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Smoothing",
+      "help": "Moves the anchors' handles towards the smoothest curve through them (no curvature jumps). Frozen handles and anchors shared with other curves stay. Applies to all selected curves",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "curve_even": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Even Out Anchors",
+      "help": "Moves the anchors so the curve runs smoothly: takes out the wobble of a wavy line and keeps its overall shape. Curve ends and anchors shared with other curves stay. Always from the positions before, so 0 goes back. Applies to all selected curves",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "wall_segs": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "INT",
+      "label": "Width Segments",
+      "help": "Extra edges across the wall: 0 = one quad wide",
+      "min": 0,
+      "max": 11,
+      "default": 0
+    },
+    "wall_seg_off": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Segment Offset",
+      "help": "Shifts the segment lines towards the first curve (−) or the second (+), keeping their proportions",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "wall_seg_spread": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Spread from Center",
+      "help": "Moves the segment lines towards the middle of the wall (−) or towards its edges (+)",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "wall_bulge": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Bulge",
+      "help": "How much the wall bulges out of its flat shape (0: flat, no volume; negative: the other way). It only shapes the wall with Width Segments 1 or more (one quad across has no inner edge to move); not 0, it makes the Second Surface available",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "wall_b2segs": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "INT",
+      "label": "Second: Width Segments",
+      "help": "Width segments of the second surface",
+      "min": 0,
+      "max": 11,
+      "default": 0
+    },
+    "wall_b2bulge": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Second: Bulge",
+      "help": "Bulge of the second surface",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "wall_bfade": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Bulge Fade (Root)",
+      "help": "Share of the lock length over which the bulge fades in from the crown (shorter — sharper)",
+      "min": 0.019999999552965164,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "wall_jfade": {
+      "owner": "window_manager",
+      "group": "hairmesh_slide",
+      "type": "FLOAT",
+      "label": "Bulge Fade (Junction)",
+      "help": "Share of the lock length over which the bulge fades in from the junction (shorter — sharper)",
+      "min": 0.019999999552965164,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "cap_mode": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "ENUM",
+      "label": "Fill",
+      "help": "How the cap fills the hole: quads, a point or the fewest triangles",
+      "choices": [
+        "QUAD",
+        "POINT",
+        "TRIS"
+      ],
+      "default": "QUAD"
+    },
+    "cap_start": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "BOOLEAN",
+      "label": "Start (Root)",
+      "help": "Close the start of every lock (the curves' first anchors)",
+      "default": false
+    },
+    "cap_end": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "BOOLEAN",
+      "label": "End (If Open)",
+      "help": "Close the end too when it is open (a pointed tip needs no cap)",
+      "default": false
+    },
+    "cap_size": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Size",
+      "help": "How far the cap is pushed out of the lock's end and in towards its middle (0: a flat cap)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "cap_segs": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "INT",
+      "label": "Segments",
+      "help": "Rings across the bevel",
+      "min": 1,
+      "max": 8,
+      "default": 0
+    },
+    "cap_round": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Roundness",
+      "help": "0%: a straight chamfer, 100%: a round arc",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "skin_open": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "BOOLEAN",
+      "label": "Also Between Open Curves",
+      "help": "Edge curves of the group (used by at most one wall) get a wall to their nearest neighbor",
+      "default": false
+    },
+    "skin_bulge": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Bulge",
+      "help": "Bulge of the walls Convert makes",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "tip_dens": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Density",
+      "help": "Loop density where the mask is painted: ×2 twice as many loops, ×0.5 half as many",
+      "min": 0.25,
+      "max": 4.0,
+      "default": 0.0
+    },
+    "even_str": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Strength",
+      "help": "How strongly the loops are evened out where the mask is painted (and by the painted strength)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "shell_eq": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Equal Spacing",
+      "help": "How evenly the shell's rings are spread along it: 0% closer on its bends (by Deviation, as a lock's own loops), 100% strictly even. Guide loops and welded trunks made before stay. Takes effect once the shell is converted",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5
+    },
+    "shell_fall": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Edge Falloff",
+      "help": "How softly the shell lets go at the ends of the painted stretch: 0% a sharp border, 100% the shell fades in over half of the stretch from each end. Takes effect once the shell is converted",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.30000001192092896
+    },
+    "cap_size_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_topo",
+      "type": "FLOAT",
+      "label": "Size",
+      "help": "How far the cap is pushed out of the lock's end and in towards its middle (0: a flat cap)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_r0": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Radius",
+      "help": "The radius at the start of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_r1": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Radius",
+      "help": "The radius in the middle of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_r2": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Radius",
+      "help": "The radius at the end of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_rot0": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "INT",
+      "label": "Rotation",
+      "help": "The profile turned about the curve at the start (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "tube_rot1": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "INT",
+      "label": "Rotation",
+      "help": "The profile turned about the curve in the middle (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "tube_rot2": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "INT",
+      "label": "Rotation",
+      "help": "The profile turned about the curve at the end (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "tube_collapse": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "BOOLEAN",
+      "label": "Collapse the Tip",
+      "help": "The end of the lock narrows to one point (on by default)",
+      "default": false
+    },
+    "tube_tip_len": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Tip Length",
+      "help": "Share of the length over which the tip narrows",
+      "min": 0.019999999552965164,
+      "max": 0.800000011920929,
+      "default": 0.0
+    },
+    "tube_step": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Loop Step",
+      "help": "This modifier's own loop step: the loops of its lock after Convert, and of its preview now. 0: its group's step (the lock gets it on Convert)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_r0_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Radius",
+      "help": "The radius at the start of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_r1_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Radius",
+      "help": "The radius in the middle of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_r2_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Radius",
+      "help": "The radius at the end of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "tube_step_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_tube",
+      "type": "FLOAT",
+      "label": "Loop Step",
+      "help": "This modifier's own loop step: the loops of its lock after Convert, and of its preview now. 0: its group's step (the lock gets it on Convert)",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_ignore": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "BOOLEAN",
+      "label": "Ignore",
+      "help": "On: the mask affects every extra modifier of the lock EXCEPT the ones in the list",
+      "default": false
+    },
+    "x_deg": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Angle at 100%",
+      "help": "How far the profile turns where the weight is 100% (↻ or ↺), degrees",
+      "min": 0,
+      "max": 720,
+      "default": 0
+    },
+    "x_amp": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Amplitude",
+      "help": "How far the lock moves from its path",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_freq": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Frequency",
+      "help": "Waves along the lock",
+      "min": 0.5,
+      "max": 20.0,
+      "default": 0.0
+    },
+    "x_pure": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Pure Sine",
+      "help": "0 irregular noise; 100% one clean sine wave (with both spreads on: a clean spiral)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "x_sx": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Spread Across",
+      "help": "Share of the noise across the lock",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "x_sy": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Spread Outwards",
+      "help": "Share of the noise outwards (off in Plane mode)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "x_plane": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "BOOLEAN",
+      "label": "Plane",
+      "help": "The noise works in one plane only (across the lock, turned by the rotations below)",
+      "default": false
+    },
+    "x_rot0": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Rotation: Start",
+      "help": "Turns the noise directions at the root (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "x_rot1": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Rotation: Middle",
+      "help": "Turns the noise directions in the middle (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "x_rot2": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Rotation: End",
+      "help": "Turns the noise directions at the tip (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "x_seed": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Seed",
+      "help": "Another variant of the noise",
+      "min": 1,
+      "max": 50,
+      "default": 0
+    },
+    "x_r0": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Root",
+      "help": "Coil radius at the root: 0 the lock is only twisted here; more a volume curl, as if it wound around something",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r1": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "1/3",
+      "help": "Coil radius at a third of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r2": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "2/3",
+      "help": "Coil radius at two thirds of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r3": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Tip",
+      "help": "Coil radius at the tip",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_phase": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Start Angle",
+      "help": "Where the spiral starts around the lock (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "x_d0": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "1/4",
+      "help": "Turns over the first quarter of the lock (the root)",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0
+    },
+    "x_d1": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "2/4",
+      "help": "Turns over the second quarter of the lock",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0
+    },
+    "x_d2": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "3/4",
+      "help": "Turns over the third quarter of the lock",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0
+    },
+    "x_d3": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "4/4",
+      "help": "Turns over the last quarter of the lock (the tip)",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 0.0
+    },
+    "x_thick": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Thickness",
+      "help": "Lock thickness inside the curl (×)",
+      "min": 0.10000000149011612,
+      "max": 3.0,
+      "default": 0.0
+    },
+    "x_spin": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "INT",
+      "label": "Rotation in Spiral",
+      "help": "Turns the cross-section inside the spiral (degrees)",
+      "min": -180,
+      "max": 180,
+      "default": 0
+    },
+    "x_follow": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "BOOLEAN",
+      "label": "Twist the Profile",
+      "help": "The cross-section turns with the spiral (a twisted lock); off: it keeps its direction",
+      "default": false
+    },
+    "x_smooth": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Smooth the Path",
+      "help": "The spiral winds around a smoothed path, so on the bends of a curved lock the coils do not cut into each other (the lock shape gets softer)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "x_shrink": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Shrink on Bends",
+      "help": "Where the lock bends tighter than the coil, the coil radius smoothly gets smaller (moves the path: the lock may turn)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "x_thin": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Thin Where Crowded",
+      "help": "Where coils or bends of the lock come closer than its thickness, the lock gets thinner there so the surfaces do not cut into each other (only the thickness changes)",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "x_amp_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Amplitude",
+      "help": "How far the lock moves from its path",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r0_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Root",
+      "help": "Coil radius at the root: 0 the lock is only twisted here; more a volume curl, as if it wound around something",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r1_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "1/3",
+      "help": "Coil radius at a third of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r2_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "2/3",
+      "help": "Coil radius at two thirds of the lock",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    },
+    "x_r3_unit": {
+      "owner": "window_manager",
+      "group": "hairmesh_xmod",
+      "type": "FLOAT",
+      "label": "Tip",
+      "help": "Coil radius at the tip",
+      "min": 0.0,
+      "max": 3.4028234663852886e+38,
+      "default": 0.0
+    }
+  }
+}
